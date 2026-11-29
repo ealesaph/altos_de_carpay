@@ -21,7 +21,7 @@ REGLAS = dict(ANTICIPO_PORCENTAJE=Decimal("30"), PLAZO_PAGO_ANTICIPO_HORAS=24, P
 
 def reserva_en_memoria(total="100000.00", pagado="0", fecha=date(2026, 12, 20), hora=time(13, 0), horas=5):
     reserva = Reserva(fecha=fecha, hora_inicio=hora, horas_reservadas=horas, monto_total=Decimal(total))
-    reserva.total_pagado = Decimal(pagado)  # valor que la API calcula con una anotación de la consulta
+    reserva.total_pagado = Decimal(pagado)
     return reserva
 
 
@@ -32,8 +32,8 @@ class MontosDeLaReservaTests(SimpleTestCase):
         self.assertEqual(reserva_en_memoria("76500.00").monto_anticipo, Decimal("22950"))
 
     def test_anticipo_se_redondea_al_peso(self):
-        self.assertEqual(reserva_en_memoria("33333.00").monto_anticipo, Decimal("10000"))  # 9.999,9 -> 10.000
-        self.assertEqual(reserva_en_memoria("10005.00").monto_anticipo, Decimal("3002"))   # 3.001,5 -> 3.002
+        self.assertEqual(reserva_en_memoria("33333.00").monto_anticipo, Decimal("10000"))
+        self.assertEqual(reserva_en_memoria("10005.00").monto_anticipo, Decimal("3002"))
 
     def test_saldo_pendiente(self):
         self.assertEqual(reserva_en_memoria("100000.00", "30000").saldo_pendiente, Decimal("70000.00"))
@@ -78,10 +78,10 @@ class BloquesHorariosTests(SimpleTestCase):
 
     def test_horarios_invalidos(self):
         casos = (
-            (10, 2),   # antes de abrir
-            (16, 3),   # 16–19 cruza de un bloque al otro
-            (22, 6),   # pasa la medianoche
-            (18, 1),   # 18:00–19:00 es el intervalo de limpieza
+            (10, 2),
+            (16, 3),
+            (22, 6),
+            (18, 1),
         )
         for hora, horas in casos:
             with self.subTest(hora=hora, horas=horas):

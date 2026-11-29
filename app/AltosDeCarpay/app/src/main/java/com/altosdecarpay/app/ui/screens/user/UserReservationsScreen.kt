@@ -45,12 +45,10 @@ fun UserReservationsScreen(
         reservasViewModel.loadReservas()
     }
 
-    // Solo reservas reales: ya no se muestra una reserva de ejemplo cuando la lista está vacía o falla.
     val allReservas = (reservasState as? NetworkResult.Success)?.data ?: emptyList()
     val proximas = remember(allReservas) {
         allReservas.filter { it.estado in Formato.estadosVigentes }.sortedWith(compareBy({ it.fecha }, { it.horaInicio }))
     }
-    // Historial: todo lo que ya no está vigente (Finalizado, Cancelado, No se presentó y estados futuros).
     val historial = remember(allReservas) {
         allReservas.filter { it.estado !in Formato.estadosVigentes }
     }
@@ -76,7 +74,6 @@ fun UserReservationsScreen(
                 subtitle = if (nombreUsuario.isBlank()) "Tu próximo encuentro empieza aquí." else "Hola, $nombreUsuario. Tu próximo encuentro empieza aquí."
             )
 
-            // Segmented Control
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

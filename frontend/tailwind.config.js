@@ -9,15 +9,15 @@ export default {
       colors: {
         forest: {
           950: '#0f1d15',
-          900: '#172e21', // Verde muy oscuro del footer y botones
+          900: '#172e21',
           850: '#1e3a2b',
-          800: '#234433', // Verde institucional de botones principales
+          800: '#234433',
           700: '#2d5741',
-          100: '#eaf1ec', // Fondo verde claro suave
+          100: '#eaf1ec',
           50: '#f4f7f5',
         },
         sand: {
-          50: '#faf8f5',  // Fondo base crema claro del diseño
+          50: '#faf8f5',
           100: '#f2ede4',
           200: '#e5ded1',
         }

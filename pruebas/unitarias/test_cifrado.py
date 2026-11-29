@@ -20,10 +20,9 @@ class CifradoTests(SimpleTestCase):
     def test_el_texto_cifrado_no_contiene_el_dato(self):
         token = cifrar("+56911112222")
         self.assertNotIn("11112222", token)
-        self.assertTrue(token.startswith("gAAAA"))  # formato de un token Fernet
+        self.assertTrue(token.startswith("gAAAA"))
 
     def test_cifrado_es_aleatorio(self):
-        # El mismo dato cifrado dos veces da tokens distintos (no se puede comparar a simple vista).
         self.assertNotEqual(cifrar("123456785"), cifrar("123456785"))
 
     def test_dato_heredado_sin_cifrar_se_devuelve_tal_cual(self):
@@ -33,7 +32,7 @@ class CifradoTests(SimpleTestCase):
         h1, h2 = huella("123456785"), huella("123456785")
         self.assertEqual(h1, h2)
         self.assertEqual(len(h1), 64)
-        int(h1, 16)  # es hexadecimal
+        int(h1, 16)
 
     def test_huella_rut_no_depende_del_formato(self):
         self.assertEqual(huella_rut("12.345.678-5"), huella_rut("123456785"))
@@ -55,5 +54,4 @@ class RotacionDeClaveTests(SimpleTestCase):
         with override_settings(FIELD_ENCRYPTION_KEY=CLAVE_PRUEBA, FIELD_ENCRYPTION_KEYS_ANTERIORES=()):
             token = cifrar("dato sensible")
         with override_settings(FIELD_ENCRYPTION_KEY=CLAVE_NUEVA, FIELD_ENCRYPTION_KEYS_ANTERIORES=()):
-            # Con otra clave no se obtiene el dato: se devuelve el token sin descifrar.
             self.assertEqual(descifrar(token), token)

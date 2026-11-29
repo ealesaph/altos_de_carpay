@@ -37,7 +37,7 @@ class ValidarRutTests(SimpleTestCase):
     def test_ruts_validos_en_distintos_formatos(self):
         for rut in ("12.345.678-5", "12345678-5", "123456785", "10.000.013-K", "10000013k", "7.000.000-8"):
             with self.subTest(rut=rut):
-                validar_rut(rut)  # no debe lanzar excepción
+                validar_rut(rut)
 
     def test_digito_verificador_incorrecto(self):
         with self.assertRaisesMessage(ValidationError, "dígito verificador"):

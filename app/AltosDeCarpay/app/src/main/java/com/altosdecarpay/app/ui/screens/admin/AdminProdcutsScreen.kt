@@ -96,7 +96,6 @@ fun AdminProductsScreen(
                 }
             }
 
-            // Agregar producto real en la BD
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = CarpayWhite,

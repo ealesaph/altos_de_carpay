@@ -35,7 +35,6 @@ fun UserProfileScreen(
         authViewModel?.loadPerfil()
     }
 
-    // Sin datos de ejemplo: mientras carga se muestra «Cargando tus datos…».
     var perfil by remember(perfilState) {
         mutableStateOf((perfilState as? NetworkResult.Success)?.data ?: SessionState.currentUser)
     }

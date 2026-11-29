@@ -79,7 +79,6 @@ data class ReservaResponse(
 ) {
     val idFormateado: String get() = "RES-%04d".format(idReserva)
 
-    /** Nombre corto de los espacios: «Mirador», «Mirador y Piscina» o «Mirador + 2 más». */
     val sectorPrincipal: String
         get() = when (sectores.size) {
             0 -> "Sin sector"

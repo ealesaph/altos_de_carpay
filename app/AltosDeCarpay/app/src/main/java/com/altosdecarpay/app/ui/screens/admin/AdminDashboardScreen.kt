@@ -40,7 +40,7 @@ data class ReservaItemUi(
     val titulo: String,
     val cliente: String,
     val espacio: String,
-    val estado: String,          // estado tal como lo entrega el servidor
+    val estado: String,
     val detalleHorario: String,
     val alertaTiempo: String? = null
 )
@@ -70,7 +70,6 @@ fun AdminDashboardScreen(
         now.format(formatter).replaceFirstChar { it.uppercase() }
     }
 
-    // Solo datos reales del servidor: si la carga falla se muestra el error con «Reintentar».
     val reservasReales = remember(reservasState) {
         (reservasState as? NetworkResult.Success)?.data.orEmpty().map { r ->
             ReservaItemUi(

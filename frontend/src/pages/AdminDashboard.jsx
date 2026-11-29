@@ -203,7 +203,6 @@ export default function AdminDashboard() {
       return (FILTROS_RESERVA[filtroReserva] || FILTROS_RESERVA.Todas)(reserva);
     })
     .sort((a, b) => {
-      // Las próximas se leen en orden cronológico; el historial, de la más reciente a la más antigua.
       const claveA = `${a.fecha} ${a.hora_inicio}`;
       const claveB = `${b.fecha} ${b.hora_inicio}`;
       return filtroReserva === 'Próximas' ? claveA.localeCompare(claveB) : claveB.localeCompare(claveA);
@@ -589,7 +588,6 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-sand-50 flex font-sans text-gray-800 antialiased">
       {dialogo}
 
-      {/* 1. SIDEBAR LATERAL (Verde institucional) */}
       <aside className="w-64 bg-forest-900 text-white flex flex-col justify-between p-6 shrink-0 hidden md:flex">
         <div className="space-y-8">
           <div>
@@ -690,7 +688,6 @@ export default function AdminDashboard() {
         </div>
       </aside>
 
-      {/* 2. CONTENIDO PRINCIPAL */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <header className="h-16 bg-white border-b border-sand-200/80 px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="text-xs text-gray-500">
@@ -742,7 +739,6 @@ export default function AdminDashboard() {
         </header>
 
         <main className="p-8 max-w-6xl w-full mx-auto space-y-8">
-          {/* Navegación rápida en móviles */}
           <div className="flex md:hidden flex-wrap gap-2">
             {[
               ['dashboard', 'Vista general'],
@@ -791,7 +787,6 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          {/* Tarjetas de Métricas (Quick Menu interactivo) */}
           {mostrarTodo && (
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
               <button
@@ -865,7 +860,6 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* TABLA INTERACTIVA: Reservas */}
           {(mostrarTodo || seccionActiva === 'reservas') && (
             <div className="bg-white rounded-3xl border border-sand-200/80 shadow-sm overflow-hidden">
               <div className="p-6 border-b border-sand-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
@@ -1108,11 +1102,9 @@ export default function AdminDashboard() {
             </div>
           )}
 
-          {/* GRID INFERIOR: Catálogo/Edición inline y Consultas */}
           {(mostrarTodo || seccionActiva === 'catalogo' || seccionActiva === 'consultas') && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-              {/* CATÁLOGO Y EDICIÓN INLINE */}
               {(mostrarTodo || seccionActiva === 'catalogo') && (
                 <div className={`${seccionActiva === 'catalogo' ? 'lg:col-span-12' : 'lg:col-span-6'} space-y-6`}>
                   <div className="bg-white p-6 rounded-3xl border border-sand-200/80 shadow-sm space-y-4">
@@ -1453,7 +1445,6 @@ export default function AdminDashboard() {
                 </div>
               )}
 
-              {/* CONSULTAS INTERACTIVAS */}
               {(mostrarTodo || seccionActiva === 'consultas') && (
                 <div className={`${seccionActiva === 'consultas' ? 'lg:col-span-12' : 'lg:col-span-6'} space-y-6`}>
                   <div className="bg-white p-6 rounded-3xl border border-sand-200/80 shadow-sm space-y-4">

@@ -22,7 +22,6 @@ export default function CheckoutReview() {
 
   const precioTotal = Number(datosReserva.monto_total);
   const montoAnticipo = Number(datosReserva.monto_anticipo);
-  // Desglose desde las líneas que guardó el servidor (igual en revisión, simulador y comprobante).
   const { arriendo: precioArriendo, extras: precioExtras } = desgloseReserva(datosReserva);
   const esAnticipo = tipoPago === 'Anticipo';
   const saldoPendiente = esAnticipo ? precioTotal - montoAnticipo : 0;
@@ -48,7 +47,6 @@ export default function CheckoutReview() {
   return (
     <div className="min-h-screen bg-sand-50 text-gray-800 font-sans antialiased selection:bg-forest-100 selection:text-forest-900">
       
-      {/* Header con enlace corregido a /mis-reservas */}
       <header className="bg-sand-50/95 backdrop-blur-md border-b border-sand-200/60 sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-forest-900">
@@ -74,7 +72,6 @@ export default function CheckoutReview() {
         </div>
       </header>
 
-      {/* Stepper (Paso 3 Activo) */}
       <div className="border-b border-sand-200/80 bg-white/50 py-4">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-center gap-4 sm:gap-10 text-xs">
           <div className="flex items-center gap-2 text-gray-400">
@@ -113,7 +110,6 @@ export default function CheckoutReview() {
         </div>
       </div>
 
-      {/* Contenido */}
       <main className="max-w-6xl mx-auto px-6 py-10">
         
         <div className="mb-8">
@@ -129,7 +125,6 @@ export default function CheckoutReview() {
           
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Tarjeta: Tu encuentro */}
             <div className="bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="font-serif text-xl font-semibold text-forest-900">Tu encuentro</h2>
@@ -186,7 +181,6 @@ export default function CheckoutReview() {
               </div>
             </div>
 
-            {/* Selector de Pago */}
             <div className="bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm space-y-5">
               <h2 className="font-serif text-xl font-semibold text-forest-900">
                 ¿Cuánto quieres pagar hoy?
@@ -194,7 +188,6 @@ export default function CheckoutReview() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 
-                {/* 30% Anticipo */}
                 <div 
                   onClick={() => setTipoPago('Anticipo')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${
@@ -221,7 +214,6 @@ export default function CheckoutReview() {
                   </div>
                 </div>
 
-                {/* 100% Pago total */}
                 <div 
                   onClick={() => setTipoPago('Total')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${
@@ -261,7 +253,6 @@ export default function CheckoutReview() {
               )}
             </div>
 
-            {/* Medio de pago */}
             <div className="bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="font-serif text-xl font-semibold text-forest-900">Medio de pago</h2>
@@ -276,7 +267,6 @@ export default function CheckoutReview() {
 
           </div>
 
-          {/* COLUMNA DERECHA: Resumen dinámico */}
           <div className="lg:col-span-5 bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm space-y-6">
             
             <div className="rounded-2xl overflow-hidden h-44 w-full bg-sand-100 border border-sand-200">
@@ -303,7 +293,6 @@ export default function CheckoutReview() {
               </p>
             </div>
 
-            {/* Desglose */}
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-gray-600">
                 <span>Arriendo · {datosReserva.horas_reservadas} horas</span>
@@ -319,7 +308,6 @@ export default function CheckoutReview() {
               </div>
             </div>
 
-            {/* Monto seleccionado */}
             <div className="bg-sand-50 p-4 rounded-2xl border border-sand-200/80 flex justify-between items-center">
               <div>
                 <span className="text-xs text-gray-600 block">A pagar hoy · {esAnticipo ? 'anticipo' : 'total'}</span>
@@ -335,7 +323,6 @@ export default function CheckoutReview() {
               </div>
             </div>
 
-            {/* Términos y botón */}
             <div className="space-y-2 pt-2">
               {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
               <label className="flex items-start gap-2.5 cursor-pointer">

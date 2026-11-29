@@ -1,25 +1,4 @@
-﻿<#
-.SYNOPSIS
-  Ejecuta las pruebas del sistema Altos de Carpay sobre los contenedores de Docker.
-
-.DESCRIPTION
-  Uso (desde la carpeta raíz del proyecto, con Docker Desktop abierto y el sistema levantado):
-
-    .\pruebas\ejecutar_pruebas.ps1 unitarias
-    .\pruebas\ejecutar_pruebas.ps1 integracion
-    .\pruebas\ejecutar_pruebas.ps1 sistema
-    .\pruebas\ejecutar_pruebas.ps1 regresion
-    .\pruebas\ejecutar_pruebas.ps1 rendimiento
-    .\pruebas\ejecutar_pruebas.ps1 estres
-    .\pruebas\ejecutar_pruebas.ps1 seguridad
-    .\pruebas\ejecutar_pruebas.ps1 todas
-
-  Si PowerShell bloquea el script:
-    powershell -ExecutionPolicy Bypass -File .\pruebas\ejecutar_pruebas.ps1 unitarias
-
-  Cada ejecución guarda un registro en pruebas\resultados\<tipo>_<fecha>.txt
-#>
-param(
+﻿param(
     [ValidateSet("unitarias", "integracion", "sistema", "regresion", "rendimiento", "estres", "seguridad", "todas")]
     [string]$Tipo = "todas"
 )
@@ -68,7 +47,6 @@ function Esperar([int]$Segundos, [string]$Motivo) {
     Start-Sleep -Seconds $Segundos
 }
 
-# --- Comprobación previa: el sistema debe estar levantado ---
 $enEjecucion = docker ps --format "{{.Names}}" 2>$null
 foreach ($c in "carpay_postgres", "carpay_backend", "carpay_frontend") {
     if ($enEjecucion -notcontains $c) {

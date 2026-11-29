@@ -3,7 +3,6 @@ package com.altosdecarpay.app.ui.utils
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Formatos de presentación (hallazgos APP-B1, B2, B3 y A4 del informe de pruebas de la app). */
 class FormatoTest {
 
     @Test

@@ -75,7 +75,6 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
                     api.logout(LogoutRequest(refresh))
                 }
             } catch (_: Exception) {
-                // Ignorar errores de logout
             } finally {
                 tokenManager.clearSession()
                 SessionState.clear()

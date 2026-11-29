@@ -89,7 +89,7 @@ class ReservaCrearSerializer(serializers.Serializer):
         horas = max(item["horas"] for item in datos["sectores"])
         try:
             services.validar_bloque_horario(datos["hora_inicio"], horas)
-        except Exception as error:  # ValidationError de DRF con el campo que corresponde
+        except Exception as error:
             raise serializers.ValidationError(getattr(error, "detail", str(error)))
         solicitante = self.context["request"].user
         if solicitante.es_admin:

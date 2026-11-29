@@ -48,22 +48,17 @@ if not SECRET_KEY:
     else:
         raise ImproperlyConfigured('Defina la variable de entorno DJANGO_SECRET_KEY.')
 
-# Clave del cifrado en reposo de datos personales (RUT y teléfono). Generar con:
-#   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-# Respaldarla aparte: si se pierde, esos campos no se pueden leer. Para cambiarla, mover la clave
-# actual a FIELD_ENCRYPTION_KEYS_ANTERIORES y ejecutar `python manage.py recifrar_datos_personales`.
 _CLAVE_DERIVADA = base64.urlsafe_b64encode(
     hashlib.sha256(('cifrado-campos:' + SECRET_KEY).encode()).digest()
 ).decode()
 FIELD_ENCRYPTION_KEY = os.environ.get('FIELD_ENCRYPTION_KEY', '')
 if not FIELD_ENCRYPTION_KEY:
     if DEBUG:
-        FIELD_ENCRYPTION_KEY = _CLAVE_DERIVADA  # solo desarrollo
+        FIELD_ENCRYPTION_KEY = _CLAVE_DERIVADA
     else:
         raise ImproperlyConfigured('Defina la variable de entorno FIELD_ENCRYPTION_KEY.')
 FIELD_ENCRYPTION_KEYS_ANTERIORES = env_lista('FIELD_ENCRYPTION_KEYS_ANTERIORES')
 if FIELD_ENCRYPTION_KEY != _CLAVE_DERIVADA:
-    # Permite leer lo cifrado con la clave de desarrollo hasta ejecutar recifrar_datos_personales.
     FIELD_ENCRYPTION_KEYS_ANTERIORES.append(_CLAVE_DERIVADA)
 
 ALLOWED_HOSTS = env_lista('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,10.0.2.2,backend')
@@ -100,7 +95,6 @@ MIDDLEWARE = [
 ]
 
 if not DEBUG:
-    # En producción Gunicorn no sirve archivos estáticos: WhiteNoise entrega los del panel de administración.
     MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'altosDeCarpay.urls'
@@ -182,8 +176,6 @@ REST_FRAMEWORK = {
 if os.environ.get('NUM_PROXIES'):
     REST_FRAMEWORK['NUM_PROXIES'] = int(os.environ['NUM_PROXIES'])
 
-# Caché compartida entre los procesos de Gunicorn: el contador de intentos de login y los límites
-# de solicitudes son los mismos para todos los workers (con la caché en memoria cada uno contaba aparte).
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
@@ -251,8 +243,6 @@ ANTICIPO_PORCENTAJE = Decimal(os.environ.get('ANTICIPO_PORCENTAJE', '30'))
 PLAZO_PAGO_ANTICIPO_HORAS = int(os.environ.get('PLAZO_PAGO_ANTICIPO_HORAS', '24'))
 PAGOS_SIMULADOR_PERMITIR_RECHAZO = env_bool('PAGOS_SIMULADOR_PERMITIR_RECHAZO', DEBUG)
 
-# Reglas de negocio acordadas con el cliente (bitácora de revisión del prototipo, 23-11-2026).
-# Bloques de arriendo (hora de inicio, hora de término); 24 = medianoche. Nunca después de las 00:00.
 BLOQUES_HORARIOS = ((13, 18), (19, 24))
 PLAZO_SALDO_HORAS_ANTES = int(os.environ.get('PLAZO_SALDO_HORAS_ANTES', '24'))
 DIAS_DEVOLUCION_PARCIAL = int(os.environ.get('DIAS_DEVOLUCION_PARCIAL', '7'))

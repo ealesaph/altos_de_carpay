@@ -36,7 +36,6 @@ private data class AccionPendiente(
     val ejecutar: () -> Unit
 )
 
-/** Transiciones que el administrador puede hacer desde la app (mismas reglas que el panel web). */
 private val SIGUIENTES = mapOf(
     "Pendiente" to listOf("Confirmado"),
     "Confirmado" to listOf("En Proceso", "No se presentó"),
@@ -65,7 +64,6 @@ fun AdminReservaDetailScreen(
         reservasViewModel.loadReservaDetalle(numericId)
     }
 
-    // Sin reserva de ejemplo: si no existe o falla la carga se muestra el error.
     val reserva = (detalleState as? NetworkResult.Success)?.data?.takeIf { it.idReserva == numericId }
     val alTerminar: (String) -> Unit = { texto -> mensaje = texto }
     val alFallar: (String) -> Unit = { texto -> mensaje = texto }
@@ -194,7 +192,6 @@ fun AdminReservaDetailScreen(
                 }
             }
 
-            // ── Acciones sobre la reserva (antes el detalle no permitía gestionarla) ──
             Text("Gestionar la reserva", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = CarpayTextPrimary)
 
             SIGUIENTES[reserva.estado].orEmpty().forEach { destino ->

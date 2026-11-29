@@ -18,7 +18,6 @@ from .validators import normalizar_rut
 
 @lru_cache(maxsize=4)
 def _multifernet(principal, anteriores):
-    # La primera clave cifra; todas sirven para descifrar (rotación de claves).
     return MultiFernet([Fernet(c.encode()) for c in (principal, *anteriores)])
 
 
@@ -35,7 +34,6 @@ def descifrar(valor):
     try:
         return _cifrador().decrypt(str(valor).encode()).decode()
     except (InvalidToken, ValueError, TypeError):
-        # Dato heredado de antes del cifrado: se devuelve tal cual y se cifra al volver a guardarse.
         return valor
 
 

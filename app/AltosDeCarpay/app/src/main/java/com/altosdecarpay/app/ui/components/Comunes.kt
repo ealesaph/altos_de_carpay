@@ -23,7 +23,6 @@ import com.altosdecarpay.app.ui.theme.*
 import com.altosdecarpay.app.ui.utils.Formato
 import java.time.LocalDate
 
-/** Etiqueta de estado con ancho propio: nunca se comprime ni parte el texto en varias líneas. */
 @Composable
 fun EstadoChip(estado: String, modifier: Modifier = Modifier, etiqueta: String = Formato.estado(estado)) {
     val (fondo, texto) = when (estado) {
@@ -45,7 +44,6 @@ fun EstadoChip(estado: String, modifier: Modifier = Modifier, etiqueta: String =
     }
 }
 
-/** Aviso de error con botón para reintentar (reemplaza los datos de ejemplo que se mostraban antes). */
 @Composable
 fun MensajeError(mensaje: String, onReintentar: () -> Unit) {
     Surface(
@@ -68,7 +66,6 @@ fun MensajeError(mensaje: String, onReintentar: () -> Unit) {
     }
 }
 
-/** Confirmación antes de cualquier acción que no se puede deshacer. */
 @Composable
 fun DialogoConfirmacion(
     titulo: String,
@@ -103,10 +100,6 @@ fun DialogoConfirmacion(
 
 private data class Aviso(val titulo: String, val detalle: String)
 
-/**
- * Panel de notificaciones de la campana. Se arma con datos que la app ya consulta:
- * cliente → respuestas a sus consultas y pagos por vencer; administrador → consultas pendientes y eventos de hoy.
- */
 @Composable
 fun NotificacionesDialog(esAdmin: Boolean, onCerrar: () -> Unit) {
     val context = LocalContext.current

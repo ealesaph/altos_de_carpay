@@ -1,16 +1,4 @@
 #!/usr/bin/env bash
-# =====================================================================================
-#  Instalación del servidor de DEMOSTRACIÓN de Altos de Carpay en una máquina virtual
-#  Ubuntu 22.04 / 24.04 (Oracle Cloud Free Tier, Google Cloud e2-micro u otra).
-#
-#  Uso (en la consola SSH de la máquina virtual):
-#     curl -fsSL https://raw.githubusercontent.com/ealesaph/altos_de_carpay/qa/deploy/instalar_demo.sh | bash
-#  o, si el repositorio ya está clonado:
-#     bash deploy/instalar_demo.sh
-#
-#  Variables opcionales (antes de «bash»: ... | RAMA=main bash):  RAMA=qa  DOMINIO=midominio.cl  SMTP_HOST= SMTP_USUARIO= SMTP_CLAVE=
-#  El script se puede volver a ejecutar: no borra datos ni cambia las claves ya generadas.
-# =====================================================================================
 set -euo pipefail
 
 REPO="${REPO:-https://github.com/ealesaph/altos_de_carpay.git}"
@@ -42,7 +30,6 @@ sudo usermod -aG docker "$USER" || true
 DOCKER="sudo docker"
 
 paso "4/7 Cortafuegos del sistema (puertos 80 y 443)"
-# Las imágenes Ubuntu de Oracle Cloud traen reglas iptables que bloquean todo salvo SSH.
 for puerto in 80 443; do
   if ! sudo iptables -C INPUT -p tcp --dport "$puerto" -j ACCEPT 2>/dev/null; then
     sudo iptables -I INPUT 1 -p tcp --dport "$puerto" -j ACCEPT
@@ -63,7 +50,7 @@ cd "$DIR"
 paso "6/7 Configuración (.env con claves generadas en este servidor)"
 IP_PUBLICA="$(curl -fsS https://api.ipify.org || curl -fsS https://ifconfig.me)"
 DOMINIO="${DOMINIO:-$(echo "$IP_PUBLICA" | tr '.' '-').sslip.io}"
-echo "DOMINIO=$DOMINIO" > .env          # lo usa docker-compose.demo.yml (Caddy)
+echo "DOMINIO=$DOMINIO" > .env
 ENV_BACK=backend/altosDeCarpay/.env
 CREDENCIALES="$HOME/credenciales_demo.txt"
 if [ ! -f "$ENV_BACK" ]; then

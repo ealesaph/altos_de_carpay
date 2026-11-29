@@ -14,14 +14,24 @@ from reservasApp.models import Reserva
 
 BASE = 'http://127.0.0.1:8000/api/v1/'
 admin = Usuario.objects.filter(rol='Admin', estado='Activo').order_by('id_usuario').first()
-# Se usa la última reserva CONFIRMADA de un cliente: sobre ella el administrador puede simular la
-# cancelación (200) y el cliente no (403). Si no hay ninguna, se usa la última reserva de un cliente.
 res = (Reserva.objects.filter(usuario__rol='Cliente', estado='Confirmado').order_by('-id_reserva').first()
        or Reserva.objects.filter(usuario__rol='Cliente').order_by('-id_reserva').first())
 cliente = res.usuario
 tok = lambda u: str(RefreshToken.for_user(u).access_token)
 TA, TC = tok(admin), tok(cliente)
 rid = res.pk
+
+if res.estado == 'Confirmado':
+    ESPERA_ADMIN, ESPERA_CLIENTE = (200,), (403,)
+elif res.estado == 'Pendiente':
+    ESPERA_ADMIN, ESPERA_CLIENTE = (200,), (200,)
+else:
+    ESPERA_ADMIN, ESPERA_CLIENTE = (409,), (409,)
+print(f"Reserva usada: RES-{rid:04d} · estado «{res.estado}» · cliente {cliente.email}")
+if res.estado != 'Confirmado':
+    print("  Nota: no hay reservas confirmadas de clientes; la simulación de cancelación se verifica "
+          "según el estado de esta reserva.")
+print()
 
 def get(ruta, token=None):
     req = urllib.request.Request(BASE + ruta)
@@ -48,14 +58,14 @@ casos = [
  ('Admin', 'Resumen del día', 'reservas/resumen/', TA, (200,)),
  ('Admin', f'Detalle RES-{rid:04d}', f'reservas/{rid}/', TA, (200,)),
  ('Admin', 'Validar acceso (consulta)', f'reservas/{rid}/validar-acceso/', TA, (200, 400)),
- ('Admin', 'Simular cancelación', f'reservas/{rid}/simular-cancelacion/?origen=Cliente', TA, (200, 400)),
+ ('Admin', 'Simular cancelación', f'reservas/{rid}/simular-cancelacion/?origen=Cliente', TA, ESPERA_ADMIN),
  ('Admin', 'Bitácora de incidencias', 'incidencias/', TA, (200,)),
  ('Admin', 'Tickets', 'consultas/', TA, (200,)),
  ('Admin', 'Catálogo de espacios', 'sectores/', TA, (200,)),
  ('Admin', 'Auditoría', 'auditoria/logs/', TA, (200,)),
  ('Seguridad', 'Reservas sin token', 'reservas/', None, (401,)),
  ('Seguridad', 'Cliente en auditoría', 'auditoria/logs/', TC, (403,)),
- ('Seguridad', 'Cliente simula cancelación', f'reservas/{rid}/simular-cancelacion/', TC, (403,)),
+ ('Seguridad', 'Cliente simula cancelación', f'reservas/{rid}/simular-cancelacion/', TC, ESPERA_CLIENTE),
 ]
 ok = 0
 print(f"{'Perfil':<10}{'Pantalla / acción':<32}{'HTTP':>6}{'ms':>8}  Resultado")

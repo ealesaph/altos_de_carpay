@@ -40,7 +40,6 @@ class AdminReservaDetailScreenTest {
 
         composeTestRule.onNodeWithText("Detalle de reserva").assertIsDisplayed()
         composeTestRule.onNodeWithText("RES-0248").assertIsDisplayed()
-        // El título de la tarjeta ahora es "Reserva <sector principal>"
         composeTestRule.onNodeWithText("Reserva Quincho Los Aromos").assertIsDisplayed()
         composeTestRule.onNodeWithText("Camila Rojas").assertIsDisplayed()
         composeTestRule.onNodeWithText("Quincho Los Aromos (4h)").assertIsDisplayed()

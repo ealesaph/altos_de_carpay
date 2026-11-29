@@ -50,8 +50,8 @@ def _construir_pdf(paginas_comandos):
         objetos.append(contenido_bytes)
         return len(objetos)
 
-    id_catalogo = agregar_objeto(b"")  # Placeholder 1
-    id_paginas = agregar_objeto(b"")   # Placeholder 2
+    id_catalogo = agregar_objeto(b"")
+    id_paginas = agregar_objeto(b"")
     id_fuente_regular = agregar_objeto(
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"
     )

@@ -1,4 +1,3 @@
-# Cifra los RUT y teléfonos ya registrados y calcula su huella (migración de datos).
 from django.db import migrations
 
 
@@ -8,7 +7,6 @@ def cifrar_existentes(apps, schema_editor):
 
     Usuario = apps.get_model('usuariosApp', 'Usuario')
     for usuario in Usuario.objects.all():
-        # Al leer, el campo devuelve el texto claro heredado; al guardar, lo cifra.
         usuario.rut = normalizar_rut(usuario.rut)
         usuario.rut_hash = huella_rut(usuario.rut)
         usuario.save(update_fields=['rut', 'telefono', 'rut_hash'])

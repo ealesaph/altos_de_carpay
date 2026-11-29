@@ -24,7 +24,7 @@ import com.altosdecarpay.app.ui.viewmodel.ServiciosViewModel
 
 @Composable
 fun AdminBitacoraScreen(
-    reservaId: String? = null,   // null = bitácora general (todas las reservas, solo lectura)
+    reservaId: String? = null,
     serviciosViewModel: ServiciosViewModel = viewModel(),
     reservasViewModel: ReservasViewModel = viewModel(),
     onBackClick: () -> Unit = {},
@@ -40,7 +40,6 @@ fun AdminBitacoraScreen(
     var titulo by remember { mutableStateOf("") }
     var descripcion by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf<String?>(null) }
-    // HU-05: área donde ocurrió la incidencia y alerta si no estaba contratada.
     var sectorSeleccionado by remember { mutableStateOf<Int?>(null) }
     var alertaArea by remember { mutableStateOf<String?>(null) }
 
@@ -52,7 +51,6 @@ fun AdminBitacoraScreen(
 
     val incidencias = (incidenciasState as? NetworkResult.Success)?.data ?: emptyList()
     val reserva = if (esGeneral) null else (detalleState as? NetworkResult.Success)?.data?.takeIf { it.idReserva == numericId }
-    // Solo se puede registrar sobre una reserva que existe (antes se ofrecía el formulario para RES-0248, inexistente).
     val puedeRegistrar = reserva != null && reserva.estado != "Finalizado"
     val esSoloLectura = reserva?.estado == "Finalizado"
     val sectores = (sectoresState as? NetworkResult.Success)?.data ?: emptyList()

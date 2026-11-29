@@ -1,15 +1,12 @@
 services:
-  # 1. Base de datos PostgreSQL Unificada
   db:
     image: postgres:16-alpine
     container_name: carpay_postgres
     restart: unless-stopped
-    # Credenciales solo en backend/altosDeCarpay/.env (excluido de Git): POSTGRES_DB, POSTGRES_USER y POSTGRES_PASSWORD.
     env_file:
       - ./backend/altosDeCarpay/.env
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    # Solo accesible desde el propio equipo (pgAdmin local); no queda expuesto a la red.
     ports:
       - "127.0.0.1:5432:5432"
     networks:
@@ -20,7 +17,6 @@ services:
       timeout: 5s
       retries: 10
 
-  # 2. Servidor de Aplicación / Backend Django REST API
   backend:
     build:
       context: ./backend/altosDeCarpay
@@ -29,13 +25,11 @@ services:
     restart: unless-stopped
     env_file:
       - ./backend/altosDeCarpay/.env
-    # DB_NAME, DB_USER y DB_PASSWORD vienen del mismo .env; aquí solo se fija el host de la red interna.
     environment:
       DB_HOST: db
       DB_PORT: 5432
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
-      # Nginx es el único proxy delante de Django: se usa la última IP de X-Forwarded-For.
       NUM_PROXIES: 1
     volumes:
       - ./backend/altosDeCarpay:/app
@@ -47,7 +41,6 @@ services:
     networks:
       - carpay_network
 
-  # 3. Servidor Web Frontend React + Nginx (Proxy Inverso a Backend)
   frontend:
     build:
       context: ./frontend

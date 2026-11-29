@@ -33,7 +33,6 @@ fun AdminSpacesControlScreen(
     onTabSelected: (AdminTab) -> Unit = {}
 ) {
     val sectoresState by serviciosViewModel.sectores.collectAsState()
-    // Cambiar el estado de un sector afecta al catálogo público para todos los clientes: se confirma antes.
     var cambioPendiente by remember { mutableStateOf<Pair<com.altosdecarpay.app.data.model.SectorResponse, String>?>(null) }
     var sectorAEliminar by remember { mutableStateOf<com.altosdecarpay.app.data.model.SectorResponse?>(null) }
     var sectorAEditar by remember { mutableStateOf<com.altosdecarpay.app.data.model.SectorResponse?>(null) }

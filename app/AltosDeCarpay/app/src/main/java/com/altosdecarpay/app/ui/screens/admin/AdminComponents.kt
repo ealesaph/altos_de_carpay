@@ -29,7 +29,6 @@ enum class AdminTab(val label: String, val icon: ImageVector) {
 fun AdminTopBar(
     onNotificationsClick: (() -> Unit)? = null
 ) {
-    // La campana abre el panel de avisos (antes no hacía nada).
     var verNotificaciones by remember { mutableStateOf(false) }
     if (verNotificaciones) {
         com.altosdecarpay.app.ui.components.NotificacionesDialog(esAdmin = true, onCerrar = { verNotificaciones = false })

@@ -29,7 +29,6 @@ export default function PaymentCard() {
   return (
     <div className="min-h-screen bg-sand-50 text-gray-800 font-sans antialiased selection:bg-forest-100 selection:text-forest-900">
       
-      {/* Header con enlace corregido a /mis-reservas */}
       <header className="bg-sand-50/95 backdrop-blur-md border-b border-sand-200/60 sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-forest-900">
@@ -55,7 +54,6 @@ export default function PaymentCard() {
         </div>
       </header>
 
-      {/* Stepper superior */}
       <div className="border-b border-sand-200/80 bg-white/50 py-4">
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-center gap-4 sm:gap-10 text-xs">
           <div className="flex items-center gap-2 text-gray-400">
@@ -88,7 +86,6 @@ export default function PaymentCard() {
         </div>
       </div>
 
-      {/* Contenido Principal */}
       <main className="max-w-6xl mx-auto px-6 py-10">
         <div className="mb-6">
           <span className="text-xs uppercase font-semibold tracking-wider text-forest-700 block mb-1">
@@ -114,7 +111,6 @@ export default function PaymentCard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Formulario */}
           <div className="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm space-y-6">
             <div className="flex justify-between items-center pb-4 border-b border-sand-100">
               <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -261,7 +257,6 @@ export default function PaymentCard() {
             </div>
           </div>
 
-          {/* Resumen Lateral */}
           <div className="lg:col-span-5 bg-white p-6 md:p-8 rounded-3xl border border-sand-200/80 shadow-sm space-y-6">
             <div className="flex justify-between items-center text-xs text-gray-400 pb-2 border-b border-sand-100">
               <span>Altos de carpay</span>

@@ -36,11 +36,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-/**
- * Nueva reserva desde la app. Se pueden elegir uno o varios espacios a la vez: todos quedan en la
- * misma reserva, con la misma fecha, hora de inicio y cantidad de horas (igual que en la web).
- * Al crearla se pasa al pago del anticipo o del total (UserPagoScreen).
- */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun UserNuevaReservaScreen(
@@ -109,7 +104,6 @@ fun UserNuevaReservaScreen(
                 return@Column
             }
 
-            // 1. Fecha y horario
             Seccion("1. Fecha y horario") {
                 OutlinedButton(
                     onClick = { mostrarCalendario = true },
@@ -151,7 +145,6 @@ fun UserNuevaReservaScreen(
                 }
             }
 
-            // 2. Espacios (uno o varios)
             Seccion("2. Espacios", "Elige uno o varios; todos se reservan en el mismo horario.") {
                 if (sectores.isEmpty()) {
                     Text("No hay espacios disponibles para reservar.", fontSize = 13.sp, color = CarpayTextSecondary)
@@ -169,7 +162,6 @@ fun UserNuevaReservaScreen(
                 }
             }
 
-            // 3. Servicios adicionales
             if (servicios.isNotEmpty()) {
                 Seccion("3. Servicios adicionales", "Opcional. Puedes indicar la cantidad.") {
                     servicios.forEach { servicio ->
@@ -178,7 +170,6 @@ fun UserNuevaReservaScreen(
                 }
             }
 
-            // Resumen
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = CarpayWhite,

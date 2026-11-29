@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.LocalDate
 
-/** Mismas reglas que el backend (BLOQUES_HORARIOS) y la web (reglas.js). */
 class ReglasArriendoTest {
 
     @Test
@@ -24,7 +23,6 @@ class ReglasArriendoTest {
 
     @Test
     fun anticipoYFechaMinima() {
-        // 2 espacios × 4 h: Mirador $25.000 + Piscina $30.000 por hora = $220.000 → anticipo $66.000
         assertEquals(66000L, ReglasArriendo.anticipoEstimado(220000L))
         assertEquals(LocalDate.of(2026, 11, 24), ReglasArriendo.fechaMinima(LocalDate.of(2026, 11, 23)))
     }

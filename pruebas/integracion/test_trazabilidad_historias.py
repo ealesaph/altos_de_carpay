@@ -81,11 +81,11 @@ class TrazabilidadHistoriasUsuarioTests(TestCase):
         self.assertTrue(r["Content-Type"].startswith("text/csv"))
         self.assertIn("attachment", r["Content-Disposition"])
         contenido = r.content.decode("utf-8")
-        self.assertTrue(contenido.startswith("﻿"))  # BOM: Excel reconoce los acentos
+        self.assertTrue(contenido.startswith("﻿"))
         filas = [f for f in contenido.lstrip("﻿").splitlines() if f]
         self.assertEqual(len(filas[0].split(";")), 10)
         self.assertEqual(len(filas[1].split(";")), 10)
-        self.assertIn("'=HYPERLINK", filas[1])  # la fórmula queda neutralizada
+        self.assertIn("'=HYPERLINK", filas[1])
         self.api.force_authenticate(user=self.cliente)
         self.assertEqual(self.api.get("/api/v1/reservas/exportar/").status_code, 403)
 

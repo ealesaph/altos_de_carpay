@@ -61,8 +61,6 @@ export async function apiRequest(path, options = {}) {
     const newAccessToken = await refreshAccessToken();
     if (newAccessToken) response = await sendRequest(path, options, newAccessToken);
     else if (habiaSesion && !localStorage.getItem(ACCESS_TOKEN_KEY)) {
-      // La sesión no se pudo renovar (refresh vencido o revocado): se vuelve al inicio de sesión con
-      // un aviso, en vez de dejar la pantalla con el mensaje técnico del token y los datos en cero.
       if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
         window.location.assign('/login?sesion=expirada');
       }
@@ -136,7 +134,6 @@ export async function deactivateAccount() {
   }
 }
 
-// ── Ley N° 21.719: política de datos, consentimiento y portabilidad ──
 
 export async function getPrivacyPolicy() {
   return apiRequest('/auth/politica-privacidad/');
@@ -277,12 +274,10 @@ export async function getReservations(params = {}) {
   return Array.isArray(data) ? data : data.results;
 }
 
-// Métricas del panel calculadas en el servidor sobre todas las reservas.
 export async function getReservationSummary() {
   return apiRequest('/reservas/resumen/');
 }
 
-// «Editar selección»: modifica la misma reserva pendiente en vez de crear otra.
 export async function updateReservationSelection(id, form) {
   return apiRequest(`/reservas/${id}/modificar/`, {
     method: 'POST',
@@ -353,7 +348,6 @@ const REPORTES = {
   incidencias: { ruta: '/incidencias/exportar/', archivo: 'incidencias_altos_de_carpay' },
 };
 
-// HU-08: descarga un reporte en Excel (.xlsx, por defecto) o CSV.
 export async function exportarReporte(tipo = 'reservas', formato = 'xlsx') {
   const reporte = REPORTES[tipo];
   if (!reporte) throw new Error('Reporte no disponible.');

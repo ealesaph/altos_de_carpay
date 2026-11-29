@@ -146,8 +146,6 @@ fun UserExtraServicesScreen(
 
                 if (error != null) Text(error!!, fontSize = 13.sp, color = CarpayRedText)
 
-                // Antes el botón solo mostraba «enviada» sin llamar al servidor. Ahora la solicitud llega
-                // al equipo como consulta asociada a la reserva (se ve en Tickets de la app y en el panel web).
                 if (confirmar) {
                     val detalle = servicios.filter { (cantidades[it.idServicio] ?: 0) > 0 }
                         .joinToString("\n") { "• ${cantidades[it.idServicio]} × ${it.nombre} (${com.altosdecarpay.app.ui.utils.Formato.clp(it.valor)} c/u)" }

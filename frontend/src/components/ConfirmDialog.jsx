@@ -1,11 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
 
-/**
- * Confirmación antes de cualquier acción irreversible (observación 15 del cliente).
- * Uso: const [dialogo, confirmar] = useConfirmacion();
- *      if (await confirmar({ titulo, mensaje, textoConfirmar })) { ... }
- *      ... y renderizar {dialogo} en la página.
- */
 export function useConfirmacion() {
   const [opciones, setOpciones] = useState(null);
   const resolver = useRef(null);

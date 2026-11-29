@@ -21,7 +21,7 @@ class Sector(models.Model):
     id_sector = models.AutoField(primary_key=True)
     nombre = models.CharField(max_length=50, unique=True)
     descripcion = models.TextField(blank=True, default="")
-    fotografias = models.JSONField(default=list, blank=True)  # Lista de URLs (JSONB en PostgreSQL)
+    fotografias = models.JSONField(default=list, blank=True)
     valor_hora = models.DecimalField(max_digits=10, decimal_places=2,
                                      validators=[MinValueValidator(Decimal("0"))])
     estado = models.CharField(max_length=20, choices=Estado.choices, default=Estado.DISPONIBLE)
@@ -79,7 +79,6 @@ class Reserva(models.Model):
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     condiciones_aceptadas_en = models.DateTimeField(null=True, blank=True, editable=False)
     token_qr = models.CharField(max_length=64, unique=True, default=generar_token_qr, editable=False)
-    # Cancelación y devolución según las condiciones de arriendo del cliente.
     cancelada_por = models.CharField(max_length=10, choices=OrigenCancelacion.choices, blank=True, default="")
     fecha_cancelacion = models.DateTimeField(null=True, blank=True)
     monto_devolucion = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
@@ -271,7 +270,6 @@ class BitacoraIncidencia(models.Model):
                               related_name="incidencias_registradas", db_column="id_autor")
     titulo = models.CharField(max_length=120)
     descripcion = models.TextField(max_length=2000)
-    # HU-05: área donde ocurrió la incidencia y alerta si no estaba contratada en la reserva.
     sector = models.ForeignKey(Sector, on_delete=models.PROTECT, null=True, blank=True,
                                related_name="incidencias", db_column="id_sector")
     area_no_contratada = models.BooleanField(default=False)

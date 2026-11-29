@@ -20,10 +20,6 @@ class AdminDashboardScreenTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    /**
-     * Las pruebas de UI no deben depender de la sesión guardada en el emulador:
-     * sin token la API responde 401 y la pantalla usa sus datos de demostración (RES-0248 / RES-0249).
-     */
     @Before
     fun limpiarSesion() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
@@ -41,7 +37,6 @@ class AdminDashboardScreenTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("La agenda").assertIsDisplayed()
-        // "Reservas" y "En curso" aparecen también en la barra inferior, los filtros y las tarjetas
         composeTestRule.onAllNodesWithText("Reservas").onFirst().assertIsDisplayed()
         composeTestRule.onAllNodesWithText("En curso").onFirst().assertIsDisplayed()
         composeTestRule.onNodeWithText("Tickets abiertos").assertIsDisplayed()

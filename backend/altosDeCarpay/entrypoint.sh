@@ -1,7 +1,6 @@
 #!/bin/sh
 set -e
 
-# Las credenciales llegan solo por variables de entorno (.env); no hay valores por defecto en este archivo.
 : "${DB_NAME:?Defina DB_NAME}"
 : "${DB_USER:?Defina DB_USER}"
 : "${DB_PASSWORD:?Defina DB_PASSWORD}"
@@ -28,7 +27,6 @@ if [ "$SEMILLA" = "true" ] || [ "$SEMILLA" = "1" ]; then
   python seed_data.py || true
 fi
 
-# Tareas periódicas: liberar reservas sin anticipo y cerrar reservas vencidas («No se presentó»).
 INTERVALO_TAREAS="${INTERVALO_TAREAS_SEGUNDOS:-900}"
 echo "Programando tareas periódicas cada ${INTERVALO_TAREAS} segundos..."
 ( while true; do python manage.py tareas_programadas || true; sleep "$INTERVALO_TAREAS"; done ) &

@@ -156,7 +156,6 @@ def id_reserva(r):
     return r.get("id_reserva") or r.get("id")
 
 
-# --------------------------------------------------------------------------
 def fun01():
     titulo("CP-FUN-01 | Generacion de codigo QR y validacion de Check-in (RF-03)")
     paso("1. Cliente inicia sesion y crea una reserva")

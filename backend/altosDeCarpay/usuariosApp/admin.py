@@ -24,7 +24,6 @@ class UsuarioAdmin(UserAdmin):
     ordering = ("correo",)
     list_display = ("correo", "rut", "nombre", "apellido_paterno", "rol", "estado", "ultima_conexion")
     list_filter = ("rol", "estado")
-    # El RUT está cifrado: se busca por correo o nombre (la búsqueda exacta por RUT está en la API).
     search_fields = ("correo", "nombre", "apellido_paterno")
     readonly_fields = ("ultima_conexion", "consentimiento_datos", "consentimiento_version")
     fieldsets = (

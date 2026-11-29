@@ -227,7 +227,6 @@ export default function Account() {
           <p className="text-sm text-gray-500">Cargando tu perfil…</p>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Datos personales */}
             <form
               onSubmit={guardarDatos}
               className="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl border border-sand-200 shadow-sm space-y-4"
@@ -292,7 +291,6 @@ export default function Account() {
               </button>
             </form>
 
-            {/* Contraseña y cierre de cuenta */}
             <div className="lg:col-span-5 space-y-6">
               <form
                 onSubmit={actualizarPassword}

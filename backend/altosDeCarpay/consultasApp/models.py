@@ -9,7 +9,6 @@ class Consulta(models.Model):
         RESPONDIDA = "Respondida", "Respondida"
 
     id_consulta = models.AutoField(primary_key=True)
-    # Sin cuenta: la consulta pública de la portada guarda los datos de contacto que entrega la persona.
     cliente = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True,
                                 related_name="consultas", db_column="id_cliente")
     nombre_contacto = models.CharField(max_length=120, blank=True, default="")

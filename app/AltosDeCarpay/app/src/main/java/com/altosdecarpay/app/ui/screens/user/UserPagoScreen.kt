@@ -27,7 +27,6 @@ import com.altosdecarpay.app.ui.utils.Formato
 import com.altosdecarpay.app.ui.utils.QrCodeGenerator
 import com.altosdecarpay.app.ui.viewmodel.ReservasViewModel
 
-/** Qué se puede pagar según el estado de la reserva (mismas reglas que el backend y la web). */
 internal data class OpcionPago(val tipo: String, val titulo: String, val detalle: String, val monto: String)
 
 internal fun opcionesDePago(r: ReservaResponse): List<OpcionPago> {
@@ -44,10 +43,6 @@ internal fun opcionesDePago(r: ReservaResponse): List<OpcionPago> {
     }
 }
 
-/**
- * Pago de una reserva con el simulador de Webpay del backend (el mismo de la web). No se usan datos
- * financieros reales: el servidor aprueba o rechaza el pago y, al aprobar el anticipo, confirma la reserva.
- */
 @Composable
 fun UserPagoScreen(
     reservaId: String,
@@ -62,7 +57,7 @@ fun UserPagoScreen(
 
     var tipoElegido by remember { mutableStateOf<String?>(null) }
     var tarjeta by remember { mutableStateOf("Débito") }
-    var confirmar by remember { mutableStateOf<Boolean?>(null) }   // true = aprobar, false = simular rechazo
+    var confirmar by remember { mutableStateOf<Boolean?>(null) }
     var procesando by remember { mutableStateOf(false) }
     var resultado by remember { mutableStateOf<PagoResponse?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -96,7 +91,6 @@ fun UserPagoScreen(
                 return@Column
             }
 
-            // Resultado de un pago aprobado
             val pagoAprobado = resultado?.takeIf { it.estadoPago == "Aprobado" }
             if (pagoAprobado != null) {
                 Surface(shape = RoundedCornerShape(16.dp), color = CarpayGreenLight, modifier = Modifier.fillMaxWidth()) {

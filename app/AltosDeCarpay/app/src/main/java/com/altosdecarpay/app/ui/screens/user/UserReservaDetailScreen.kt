@@ -79,7 +79,6 @@ fun UserReservaDetailScreen(
                 }
                 else -> {
                     if (reserva != null) {
-                        // Tarjeta Evento Real
                         Surface(
                             shape = RoundedCornerShape(16.dp),
                             color = CarpayWhite,
@@ -121,7 +120,6 @@ fun UserReservaDetailScreen(
                             }
                         }
 
-                        // El QR solo se muestra mientras sirve para entrar (confirmada o en curso).
                         if (reserva.estado in Formato.estadosConAcceso) Surface(
                             shape = RoundedCornerShape(16.dp),
                             color = CarpayWhite,
@@ -180,7 +178,6 @@ fun UserReservaDetailScreen(
                             )
                         }
 
-                        // Resumen financiero real
                         Surface(
                             shape = RoundedCornerShape(16.dp),
                             color = CarpayWhite,

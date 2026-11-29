@@ -6,7 +6,6 @@ import retrofit2.http.*
 
 interface ApiService {
 
-    // ── Auth ──
 
     @POST("auth/login/")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
@@ -45,7 +44,6 @@ interface ApiService {
     @POST("auth/desactivar-cuenta/")
     suspend fun desactivarCuentaArco(): Response<Map<String, String>>
 
-    // ── Sectores ──
 
     @GET("sectores/")
     suspend fun getSectores(): Response<PaginatedResponse<SectorResponse>>
@@ -65,7 +63,6 @@ interface ApiService {
     @DELETE("sectores/{id}/")
     suspend fun eliminarSector(@Path("id") id: Int): Response<Unit>
 
-    // ── Servicios ──
 
     @GET("servicios/")
     suspend fun getServicios(): Response<PaginatedResponse<ServicioResponse>>
@@ -79,7 +76,6 @@ interface ApiService {
         @Body body: Map<String, String>
     ): Response<ServicioResponse>
 
-    // ── Auditoría & Bitácora ──
 
     @GET("auditoria/logs/")
     suspend fun getAuditoriaLogs(
@@ -104,7 +100,6 @@ interface ApiService {
     @POST("incidencias/")
     suspend fun crearIncidencia(@Body request: BitacoraIncidenciaRequest): Response<BitacoraIncidenciaResponse>
 
-    // ── Reservas ──
 
     @GET("reservas/")
     suspend fun getReservas(
@@ -152,7 +147,6 @@ interface ApiService {
         @Body request: PagoCrearRequest
     ): Response<PagoResponse>
 
-    // ── Consultas ──
 
     @GET("consultas/")
     suspend fun getConsultas(

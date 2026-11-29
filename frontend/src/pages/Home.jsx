@@ -142,7 +142,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-sand-50 text-gray-800 font-sans antialiased selection:bg-forest-100 selection:text-forest-900">
       
-      {/* 1. NAVEGACIÓN SUPERIOR */}
       <header className="sticky top-0 z-50 bg-sand-50/95 backdrop-blur-md border-b border-sand-200/60">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
           
@@ -255,7 +254,6 @@ export default function Home() {
         )}
       </header>
 
-      {/* 2. HERO PRINCIPAL */}
       <section className="max-w-6xl mx-auto px-6 pt-12 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
@@ -313,7 +311,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. BARRA DE BENEFICIOS */}
       <section className="border-y border-sand-200/80 bg-forest-50/70 py-6">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="flex items-center justify-center md:justify-start gap-3 text-sm text-forest-900 font-medium">
@@ -339,7 +336,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. CATÁLOGO DE ESPACIOS */}
       <section id="espacios" className="max-w-6xl mx-auto px-6 py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
@@ -411,7 +407,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. SECCIÓN EXPERIENCIA */}
       <section id="experiencia" className="bg-forest-100/50 py-20 border-y border-sand-200/80">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
@@ -450,7 +445,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. PASO A PASO */}
       <section id="pasos" className="max-w-6xl mx-auto px-6 py-20">
         <div className="flex flex-col md:flex-row justify-between md:items-end mb-12 gap-4">
           <div>
@@ -496,7 +490,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. PREGUNTAS FRECUENTES */}
       <section id="faq" className="bg-forest-50/80 py-20 border-t border-sand-200/80">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
@@ -538,7 +531,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. FORMULARIO DE CONTACTO */}
       <section id="contacto" className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
@@ -707,7 +699,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. FOOTER */}
       <footer className="bg-forest-900 text-white py-14 border-t border-forest-800">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
           <div>

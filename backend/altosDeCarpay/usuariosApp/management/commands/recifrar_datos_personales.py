@@ -12,6 +12,6 @@ class Command(BaseCommand):
         total = 0
         with transaction.atomic():
             for usuario in Usuario.objects.select_for_update().all():
-                usuario.save(update_fields=["rut", "telefono"])  # save() recalcula rut_hash
+                usuario.save(update_fields=["rut", "telefono"])
                 total += 1
         self.stdout.write(self.style.SUCCESS(f"{total} usuario(s) cifrados con la clave vigente."))

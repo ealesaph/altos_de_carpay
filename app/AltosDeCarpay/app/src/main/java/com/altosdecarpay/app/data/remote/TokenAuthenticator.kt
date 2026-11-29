@@ -17,8 +17,6 @@ class TokenAuthenticator(
 ) : Authenticator {
 
     override fun authenticate(route: Route?, response: Response): Request? {
-        // Si el token rechazado ya no es el vigente (p. ej. se inició sesión mientras la petición viajaba),
-        // se reintenta con el actual en vez de borrar la sesión nueva.
         val tokenEnviado = response.request.header("Authorization")?.removePrefix("Bearer ")
         val tokenActual = tokenManager.accessToken
         if (tokenActual != null && tokenEnviado != tokenActual) {
@@ -29,7 +27,6 @@ class TokenAuthenticator(
                 .build()
         }
 
-        // Evitar loop infinito
         if (response.request.header("X-Retry") != null) {
             expirarSesion()
             return null

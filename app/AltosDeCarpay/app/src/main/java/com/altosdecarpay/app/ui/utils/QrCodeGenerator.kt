@@ -29,9 +29,6 @@ object QrCodeGenerator {
         }
     }
 
-    /**
-     * Extrae el ID numérico de una reserva a partir de un string como "RES-0248", "248" o busca en lista.
-     */
     fun parseReservaId(raw: String): Int? {
         val cleaned = raw.trim().uppercase()
         if (cleaned.startsWith("RES-")) {

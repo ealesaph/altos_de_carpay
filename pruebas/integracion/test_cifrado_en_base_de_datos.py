@@ -26,7 +26,7 @@ class CifradoDatosPersonalesTests(TestCase):
         rut, telefono, rut_hash = self._fila_cruda()
         self.assertNotIn("12345678", rut)
         self.assertNotIn("11112222", telefono)
-        self.assertTrue(rut.startswith("gAAAA"))  # token Fernet
+        self.assertTrue(rut.startswith("gAAAA"))
         self.assertEqual(rut_hash, huella_rut("123456785"))
 
     def test_la_aplicacion_lee_los_datos_descifrados(self):

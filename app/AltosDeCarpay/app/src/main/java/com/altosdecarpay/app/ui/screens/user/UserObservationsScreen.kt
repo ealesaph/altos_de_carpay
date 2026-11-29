@@ -30,7 +30,6 @@ fun UserObservationsScreen(
     var asunto by remember { mutableStateOf("") }
     var mensaje by remember { mutableStateOf("") }
     var aviso by remember { mutableStateOf<String?>(null) }
-    // Las consultas enviadas desde una reserva llevan su número en el asunto, para que el equipo sepa de cuál se trata.
     val prefijo = "${reservaId}: "
 
     LaunchedEffect(Unit) {
@@ -79,7 +78,6 @@ fun UserObservationsScreen(
                 }
             }
 
-            // Formulario Deja una observación
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = CarpayWhite,

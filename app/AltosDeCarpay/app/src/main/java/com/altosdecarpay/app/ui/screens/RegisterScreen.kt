@@ -33,27 +33,21 @@ fun RegisterScreen(
     onRegisterSuccess: () -> Unit = {},
     onNavigateToLogin: () -> Unit = {}
 ) {
-    // Control de paso (1 = Cuenta y RUT, 2 = Datos personales)
     var currentStep by remember { mutableIntStateOf(1) }
 
-    // Estados Paso 1
     var correo by remember { mutableStateOf("") }
     var usuario by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var rut by remember { mutableStateOf("") }
 
-    // Estados Paso 2
     var nombre by remember { mutableStateOf("") }
     var apellidoPaterno by remember { mutableStateOf("") }
     var apellidoMaterno by remember { mutableStateOf("") }
     var telefono by remember { mutableStateOf("") }
-    // Ley N° 21.719 (minimización): no se solicitan dirección ni fecha de nacimiento,
-    // porque el servicio de reservas no las necesita.
 
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    // Ley N° 21.719: consentimiento libre, informado y explícito (no puede venir marcado por defecto)
     var aceptaPolitica by remember { mutableStateOf(false) }
     var mostrarPolitica by remember { mutableStateOf(false) }
 
@@ -89,7 +83,6 @@ fun RegisterScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 20.dp)
         ) {
-            // --- HEADER ---
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(top = 4.dp)
@@ -112,9 +105,6 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             if (currentStep == 1) {
-                // ==========================================
-                // PASO 1 DE 2: CREA TU CUENTA
-                // ==========================================
                 Text(
                     text = "COMIENZA AQUÍ",
                     fontSize = 11.sp,
@@ -138,7 +128,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Correo
                 RegisterLabel("Correo:")
                 RegisterTextField(
                     value = correo,
@@ -149,7 +138,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Usuario
                 RegisterLabel("Usuario:")
                 RegisterTextField(
                     value = usuario,
@@ -159,7 +147,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Contraseña con botón textual "Mostrar" / "Ocultar"
                 RegisterLabel("Contraseña:")
                 OutlinedTextField(
                     value = password,
@@ -201,7 +188,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Rut
                 RegisterLabel("Rut:")
                 RegisterTextField(
                     value = rut,
@@ -222,7 +208,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Botón Pasar al Paso 2
                 Button(
                     onClick = {
                         when {
@@ -276,9 +261,6 @@ fun RegisterScreen(
                 }
 
             } else {
-                // ==========================================
-                // PASO 2 DE 2: TUS DATOS PERSONALES
-                // ==========================================
                 Text(
                     text = "PASO 2 DE 2",
                     fontSize = 11.sp,
@@ -337,7 +319,6 @@ fun RegisterScreen(
                     keyboardType = KeyboardType.Phone
                 )
 
-                // Consentimiento informado (Ley N° 21.719)
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
                     Checkbox(
@@ -370,7 +351,6 @@ fun RegisterScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Botón Finalizar registro
                 Button(
                     onClick = {
                         if (nombre.isBlank() || apellidoPaterno.isBlank() || telefono.isBlank()) {

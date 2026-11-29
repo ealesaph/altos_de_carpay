@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-// Pie de página común: los enlaces legales llevan a páginas reales (antes apuntaban a «#»).
 export default function Footer() {
   return (
     <footer className="bg-forest-900 text-white py-10 border-t border-forest-800 mt-16 text-xs text-gray-300">

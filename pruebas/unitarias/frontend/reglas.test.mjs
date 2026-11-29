@@ -1,6 +1,3 @@
-// PRUEBAS UNITARIAS · Frontend web (frontend/src/reglas.js)
-// Usa el ejecutor de pruebas incluido en Node (node --test), sin instalar dependencias.
-// Ejecutar:  docker run --rm -v "${PWD}:/w" -w /w node:22-alpine node --test "pruebas/unitarias/frontend/*.test.mjs"
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

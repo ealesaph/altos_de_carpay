@@ -144,7 +144,7 @@ class ReservaViewSet(
             .order_by("-fecha", "-hora_inicio", "-id_reserva")
         )
         if not usuario.es_admin:
-            return consulta.filter(usuario=usuario)  # Un cliente jamás ve reservas ajenas
+            return consulta.filter(usuario=usuario)
         params = self.request.query_params
         if params.get("estado") in Reserva.Estado.values:
             consulta = consulta.filter(estado=params["estado"])

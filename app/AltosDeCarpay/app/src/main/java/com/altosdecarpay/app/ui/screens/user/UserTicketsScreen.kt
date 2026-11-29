@@ -90,7 +90,6 @@ fun UserTicketsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // El asunto ocupa el espacio libre y se corta en dos líneas; la etiqueta conserva su ancho.
                         Text(
                             "${consulta.idFormateado} · ${consulta.asunto}",
                             fontWeight = FontWeight.Bold,

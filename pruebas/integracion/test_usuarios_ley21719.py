@@ -11,7 +11,7 @@ class Ley21719Tests(TestCase):
     """Cumplimiento de la Ley N° 21.719: información previa, consentimiento, ARCO y brechas."""
 
     def setUp(self):
-        cache.clear()  # evita que el límite de intentos de otras pruebas afecte a estas
+        cache.clear()
         self.api = APIClient()
         self.datos_registro = {
             "correo": "titular@example.com",

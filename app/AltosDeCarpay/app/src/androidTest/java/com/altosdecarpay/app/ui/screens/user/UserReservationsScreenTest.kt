@@ -39,7 +39,6 @@ class UserReservationsScreenTest {
         }
 
         composeTestRule.onNodeWithText("Tus buenos momentos").assertIsDisplayed()
-        // El saludo usa el nombre de la sesión activa ("Usuario" si no hay sesión)
         composeTestRule.onNodeWithText("Tu próximo encuentro empieza aquí.", substring = true).assertIsDisplayed()
         composeTestRule.onNodeWithText("Un almuerzo en familia").assertIsDisplayed()
     }

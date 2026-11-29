@@ -68,7 +68,6 @@ fun LoginScreen(
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // --- 1. HEADER ---
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(top = 8.dp)
@@ -88,7 +87,6 @@ fun LoginScreen(
                 )
             }
 
-            // --- 2. CUERPO CENTRAL (Título + Formulario) ---
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -110,7 +108,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(28.dp))
 
-                // Campo: Usuario o correo
                 Text(
                     text = "Usuario o correo",
                     fontSize = 14.sp,
@@ -143,7 +140,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                // Campo: Contraseña
                 Text(
                     text = "Contraseña",
                     fontSize = 14.sp,
@@ -195,7 +191,6 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Botón Principal: Iniciar sesión
                 Button(
                     onClick = {
                         val validationError = LoginHelper.validateInputs(identificador, password)
@@ -204,8 +199,6 @@ fun LoginScreen(
                             return@Button
                         }
                         errorMessage = null
-                        // La navegación ocurre solo cuando el servidor confirma el inicio de sesión
-                        // (LaunchedEffect de loginState); antes se entraba de inmediato con un rol supuesto.
                         authViewModel?.login(identificador.trim(), password)
                     },
                     enabled = !isLoading,
@@ -272,7 +265,6 @@ fun LoginScreen(
                 )
             }
 
-            // --- 3. FOOTER ---
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,

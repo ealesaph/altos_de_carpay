@@ -29,7 +29,6 @@ def main():
     inf = Informe("PRUEBAS DE SEGURIDAD EN VIVO (configuración del despliegue)")
     host = urllib.parse.urlparse(WEB_HTTPS).hostname
 
-    # --- Cifrado en tránsito ---
     print("\n  1) Cifrado en tránsito (HTTPS)")
     try:
         contexto = ssl.create_default_context()
@@ -48,7 +47,6 @@ def main():
     inf.caso("SEG-V02", "Cabeceras de seguridad en HTTPS", r.codigo == 200 and not faltan,
              "; ".join(f"{k}: {cab.get(k)}" for k in esperadas) + (f" · faltan {faltan}" if faltan else ""))
 
-    # --- Exposición de archivos y datos ---
     print("\n  2) Exposición de información")
     expuestos = []
     for ruta in ("/.env", "/backend/altosDeCarpay/.env", "/.git/config", "/docker-compose.yml", "/media/../.env"):
@@ -72,7 +70,6 @@ def main():
              f"Server: {servidor} (se puede ocultar con «server_tokens off;» en Nginx)" if con_version
              else f"Server: {servidor}", advertencia=True)
 
-    # --- Control de acceso a través del proxy ---
     print("\n  3) Control de acceso a través de Nginx")
     codigos = {ruta: http("GET", ruta).codigo for ruta in ("/reservas/", "/usuarios/", "/auditoria/logs/", "/auth/mis-datos/")}
     inf.caso("SEG-V06", "Sin sesión, las rutas privadas responden 401", all(c == 401 for c in codigos.values()), str(codigos))
@@ -89,7 +86,6 @@ def main():
     else:
         inf.caso("SEG-V07", "Rutas de administrador con sesión de cliente", False, "no se obtuvo token de cliente")
 
-    # --- Fuerza bruta e IP falseada ---
     print("\n  4) Fuerza bruta en el inicio de sesión (consume el límite de 5 intentos/min)")
     codigos = []
     for i in range(7):
@@ -99,7 +95,6 @@ def main():
     inf.caso("SEG-V09", "Intentos de login repetidos se bloquean aunque se falsee X-Forwarded-For",
              429 in codigos and 500 not in codigos, f"códigos: {codigos}")
 
-    # --- Avalancha ---
     print("\n  5) Avalancha de 150 solicitudes anónimas simultáneas (límite 60/min por IP)")
 
     def pedir(_):

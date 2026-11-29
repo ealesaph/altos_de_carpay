@@ -40,7 +40,6 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
 
     id_usuario = models.AutoField(primary_key=True)
     correo = models.EmailField(max_length=100, unique=True)
-    # Datos personales cifrados en reposo; la huella HMAC del RUT garantiza la unicidad sin exponerlo.
     rut = CampoCifrado(max_length=255, validators=[validar_rut])
     rut_hash = models.CharField(max_length=64, unique=True, editable=False)
     nombre = models.CharField(max_length=50)
@@ -54,12 +53,10 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     rol = models.CharField(max_length=20, choices=Rol.choices, default=Rol.CLIENTE)
     estado = models.CharField(max_length=20, choices=Estado.choices, default=Estado.ACTIVO)
     ultima_conexion = models.DateTimeField(null=True, blank=True)
-    # Evidencia del consentimiento informado exigido por la Ley N° 21.719.
     consentimiento_datos = models.DateTimeField(null=True, blank=True)
-    # Versión de la política aceptada; si cambia la política se vuelve a solicitar el consentimiento.
     consentimiento_version = models.CharField(max_length=20, blank=True, default="")
 
-    last_login = None  # Se reemplaza por `ultima_conexion`.
+    last_login = None
 
     USERNAME_FIELD = "correo"
     REQUIRED_FIELDS = ["rut", "nombre", "apellido_paterno", "apellido_materno"]

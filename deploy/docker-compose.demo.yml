@@ -1,7 +1,3 @@
-# Ajustes para el servidor de demostración en la nube. Se usa SOBRE docker-compose.yml:
-#   docker compose -f docker-compose.yml -f deploy/docker-compose.demo.yml up -d --build
-# Solo Caddy queda expuesto a Internet (puertos 80 y 443, con HTTPS automático).
-# La base de datos, Django y Nginx quedan en la red interna de Docker.
 services:
   db:
     ports: !reset []

@@ -30,7 +30,6 @@ import com.altosdecarpay.app.ui.theme.*
 import com.altosdecarpay.app.ui.utils.Formato
 import kotlinx.coroutines.launch
 
-/** Tarjeta con los datos del usuario (RUT y teléfono con formato chileno). */
 @Composable
 fun TarjetaPerfil(perfil: PerfilResponse?, rolVisible: String) {
     Surface(
@@ -74,11 +73,6 @@ private fun OpcionCuenta(icono: ImageVector, titulo: String, detalle: String, co
     }
 }
 
-/**
- * Opciones de la cuenta propia (antes el perfil solo permitía cerrar sesión):
- * editar datos, cambiar contraseña, ver la política de datos, descargar mis datos y cerrar la cuenta
- * (esto último solo para clientes, igual que en la web).
- */
 @Composable
 fun OpcionesCuenta(
     perfil: PerfilResponse?,

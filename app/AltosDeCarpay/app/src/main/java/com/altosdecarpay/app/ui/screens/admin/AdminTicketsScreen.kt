@@ -48,8 +48,6 @@ fun AdminTicketsScreen(
         }
     }
 
-    // La conversación se abre en su propia ventana al tocar una consulta
-    // (antes aparecía al final de la lista, fuera de la vista).
     val activeConsulta = remember(allConsultas, selectedConsultaId) {
         allConsultas.firstOrNull { it.idConsulta == selectedConsultaId }
     }
@@ -72,7 +70,6 @@ fun AdminTicketsScreen(
                 subtitle = "Bandeja de mensajes enviados por los clientes."
             )
 
-            // Filtros
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val countTodos = allConsultas.size
                 val countPend = allConsultas.count { it.estado == "Pendiente" }
@@ -124,7 +121,6 @@ fun AdminTicketsScreen(
                     }
                 }
             } else {
-                // Selector de tickets
                 filteredConsultas.forEach { item ->
                     val isSelected = item.idConsulta == activeConsulta?.idConsulta
                     Surface(

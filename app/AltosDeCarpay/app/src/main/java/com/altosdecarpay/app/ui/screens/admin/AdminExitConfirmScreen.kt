@@ -205,7 +205,7 @@ fun AdminExitConfirmScreen(
                             },
                             onError = { msg ->
                                 isSaving = false
-                                errorSalida = msg   // antes el error se descartaba sin avisar
+                                errorSalida = msg
                             }
                         )
                     },

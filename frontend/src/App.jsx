@@ -15,7 +15,6 @@ import Account from './pages/Account.jsx';
 import Privacidad from './pages/Privacidad.jsx';
 import Condiciones from './pages/Condiciones.jsx';
 
-// Los enlaces «/#seccion» de otras páginas llevan a la sección correcta de la portada.
 function DesplazarAlAncla() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -39,14 +38,11 @@ export default function App() {
     <BrowserRouter>
       <DesplazarAlAncla />
       <Routes>
-        {/* Landing pública */}
         <Route path="/" element={<Home />} />
 
-        {/* Autenticación */}
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Register />} />
 
-        {/* Flujo de Reserva */}
         <Route path="/reservar" element={<Navigate to="/reservar/espacio" replace />} />
         <Route path="/reservar/espacio" element={<SelectDateSpace />} />
         <Route path="/reservar/pago" element={<CheckoutReview />} />
@@ -54,17 +50,14 @@ export default function App() {
         <Route path="/simulador/autorizacion" element={<PaymentAuth />} />
         <Route path="/reservar/confirmacion" element={<Confirmation />} />
 
-        {/* Cliente: Mis Reservas y Cuenta */}
         <Route path="/mis-reservas" element={<ClientReservations />} />
         <Route path="/mi-cuenta" element={<Account />} />
         <Route path="/privacidad" element={<Privacidad />} />
         <Route path="/condiciones" element={<Condiciones />} />
 
-        {/* Rol Administrativo: /panel no choca con la administración interna de Django (/admin/) al recargar */}
         <Route path="/panel" element={<AdminDashboard />} />
         <Route path="/admin" element={<Navigate to="/panel" replace />} />
 
-        {/* Fallback a Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

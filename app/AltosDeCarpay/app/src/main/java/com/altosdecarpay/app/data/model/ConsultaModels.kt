@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class ConsultaResponse(
     @SerializedName("id_consulta") val idConsulta: Int,
-    val cliente: Int?,  // null cuando la consulta llegó desde la web sin cuenta
+    val cliente: Int?,
     @SerializedName("cliente_nombre") val clienteNombre: String?,
     val asunto: String,
     val mensaje: String,

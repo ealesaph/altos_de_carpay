@@ -14,7 +14,6 @@ logger = logging.getLogger("reservas")
 
 ESTADOS_QUE_BLOQUEAN = (Reserva.Estado.PENDIENTE, Reserva.Estado.CONFIRMADO, Reserva.Estado.EN_PROCESO)
 
-# La cancelación no figura aquí: pasa siempre por cancelar_reserva(), que calcula la devolución.
 TRANSICIONES_PERMITIDAS = {
     Reserva.Estado.PENDIENTE: (Reserva.Estado.CONFIRMADO,),
     Reserva.Estado.CONFIRMADO: (Reserva.Estado.EN_PROCESO, Reserva.Estado.NO_SE_PRESENTO),
@@ -174,7 +173,7 @@ def _monto_a_pagar(reserva, tipo):
 
 @transaction.atomic
 def registrar_pago(*, reserva, usuario, tipo_pago, metodo_pago, simular_rechazo=False):
-    reserva = Reserva.objects.select_for_update().get(pk=reserva.pk)  # Evita pagos duplicados
+    reserva = Reserva.objects.select_for_update().get(pk=reserva.pk)
     if reserva.estado in (Reserva.Estado.CANCELADO, Reserva.Estado.NO_SE_PRESENTO):
         raise ConflictoDeNegocio(f"La reserva está en estado «{reserva.estado}» y no admite pagos.")
     if reserva.estado == Reserva.Estado.PENDIENTE and reserva.plazo_anticipo_vencido and not reserva.anticipo_pagado:
@@ -234,7 +233,7 @@ def _validar_cancelable(reserva, solicitante):
 
 def _origen_para(solicitante, origen):
     if not solicitante.es_admin:
-        return Reserva.OrigenCancelacion.CLIENTE  # Un cliente solo puede cancelar a nombre propio
+        return Reserva.OrigenCancelacion.CLIENTE
     return origen or Reserva.OrigenCancelacion.CLIENTE
 
 

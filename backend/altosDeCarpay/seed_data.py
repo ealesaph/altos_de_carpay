@@ -10,15 +10,12 @@ from decimal import Decimal
 from django.utils import timezone
 from usuariosApp.privacidad import POLITICA_VERSION
 
-# Las claves se pueden definir por variable de entorno (por ejemplo, en un servidor de demostración público).
-# Si no se definen, se usan las claves de demostración documentadas en el README.
 CLAVE_ADMIN = os.environ.get('SEMILLA_CLAVE_ADMIN') or 'CarpayAdmin2026!'
 CLAVE_CLIENTE = os.environ.get('SEMILLA_CLAVE_CLIENTE') or 'ClientePass2026!'
 
 def seed():
     print("--- Verificando datos semilla ---")
     
-    # 1. Usuarios
     if not Usuario.objects.filter(correo='admin@altosdecarpay.cl').exists():
         admin = Usuario.objects.create_superuser(
             correo='admin@altosdecarpay.cl',
@@ -49,7 +46,6 @@ def seed():
     else:
         print("✓ Usuario Cliente ya existe.")
 
-    # 2. Sectores
     sectores_data = [
         ("Quincho Los Aromos", "Espacio campestre techado con parrilla, mesas y vista al valle.", Decimal("35000.00")),
         ("Terraza superior", "Terraza al aire libre con vista panorámica, ideal para recepciones.", Decimal("45000.00")),
@@ -65,7 +61,6 @@ def seed():
         if created:
             print(f"✓ Sector creado: {nombre}")
 
-    # 3. Servicios
     servicios_data = [
         ("Uso de Piscina", "Acceso exclusivo para el grupo a la piscina durante el evento", Decimal("30000.00")),
         ("Extensión Horaria", "Hora extra posterior al término programado", Decimal("35000.00")),

@@ -54,7 +54,6 @@ fun AdminProfileScreen(
                 subtitle = "Herramientas internas y configuración de Altos de Carpay."
             )
 
-            // Antes no se mostraba quién había iniciado sesión.
             com.altosdecarpay.app.ui.components.TarjetaPerfil(
                 perfil = perfil,
                 rolVisible = if (com.altosdecarpay.app.data.SessionState.userInfo?.isSuperuser == true) "Superusuario" else "Personal administrador"

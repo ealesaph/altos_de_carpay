@@ -60,7 +60,6 @@ export default function Register() {
   return (
     <div className="min-h-screen bg-sand-50 flex flex-col justify-between p-6 md:p-10 font-sans text-gray-800 antialiased selection:bg-forest-100 selection:text-forest-900">
       
-      {/* Barra superior */}
       <header className="max-w-6xl w-full mx-auto flex justify-between items-center">
         <Link to="/" className="flex items-center gap-2 text-forest-900 group">
           <span className="w-7 h-7 rounded-full bg-forest-100 flex items-center justify-center text-forest-800 text-sm">
@@ -78,10 +77,8 @@ export default function Register() {
         </Link>
       </header>
 
-      {/* Contenedor central */}
       <main className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-8">
         
-        {/* Lado izquierdo: Tarjeta visual (Sendero de eucaliptos) */}
         <div className="hidden md:block md:col-span-5 min-h-0 w-full">
           <div className="relative rounded-3xl overflow-hidden h-[620px] w-full shadow-lg bg-sand-100 border border-sand-200">
             <img 
@@ -108,7 +105,6 @@ export default function Register() {
           </div>
         </div>
 
-        {/* Lado derecho: Formulario de Registro */}
         <div className="md:col-span-7 bg-white p-8 md:p-10 rounded-3xl border border-sand-200/90 shadow-sm max-w-xl mx-auto w-full">
           <span className="text-[11px] uppercase tracking-widest text-forest-700 font-semibold block mb-1">
             Cuenta de cliente
@@ -122,7 +118,6 @@ export default function Register() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             
-            {/* Nombre y apellidos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-semibold text-gray-700 block mb-1">Nombre *</label>
@@ -162,7 +157,6 @@ export default function Register() {
               />
             </div>
 
-            {/* Correo electrónico */}
             <div>
               <label className="text-xs font-semibold text-gray-700 block mb-1">Correo electrónico *</label>
               <input 
@@ -191,7 +185,6 @@ export default function Register() {
               />
             </div>
 
-            {/* Teléfono */}
             <div>
               <label className="text-xs font-semibold text-gray-700 block mb-1">Teléfono (opcional)</label>
               <input 
@@ -204,7 +197,6 @@ export default function Register() {
               />
             </div>
 
-            {/* Contraseñas */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-semibold text-gray-700 block mb-1">Contraseña *</label>
@@ -250,7 +242,6 @@ export default function Register() {
               </div>
             </div>
 
-            {/* Checkbox términos */}
             <div className="pt-2">
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input 
@@ -300,7 +291,6 @@ export default function Register() {
 
       </main>
 
-      {/* Footer minimalista */}
       <footer className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-400 border-t border-sand-200/60 pt-4 gap-2">
         <span>Naturaleza para celebrar y compartir.</span>
         <Link to="/privacidad" className="hover:underline">Política de privacidad ↗</Link>

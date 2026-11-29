@@ -29,8 +29,6 @@ private const val PERMISO_RED_LOCAL = "android.permission.ACCESS_LOCAL_NETWORK"
 
 class MainActivity : ComponentActivity() {
 
-    // Android 17: sin este permiso el sistema descarta en silencio las conexiones a 10.0.2.2 y a IPs privadas,
-    // y la app solo ve «failed to connect ... after 30000ms».
     private val solicitarRedLocal = registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
         if (!concedido) {
             Toast.makeText(
@@ -69,18 +67,16 @@ sealed class AppRoute {
     data object Login : AppRoute()
     data object Register : AppRoute()
 
-    // --- Rutas Administrador ---
     data object AdminDashboard : AppRoute()
     data object AdminScanner : AppRoute()
     data class AdminExitConfirm(val reservaId: String) : AppRoute()
     data class AdminReservaDetail(val reservaId: String) : AppRoute()
     data class AdminSpacesControl(val reservaId: String) : AppRoute()
     data object AdminTickets : AppRoute()
-    data class AdminBitacora(val reservaId: String?) : AppRoute()   // null = bitácora general
+    data class AdminBitacora(val reservaId: String?) : AppRoute()
     data object AdminProducts : AppRoute()
     data object AdminProfile : AppRoute()
 
-    // --- Rutas Usuario / Cliente ---
     data object UserReservations : AppRoute()
     data class UserReservaDetail(val reservaId: String) : AppRoute()
     data class UserExtraServices(val reservaId: String) : AppRoute()
@@ -102,8 +98,6 @@ fun AppNavigationHost(
     val scope = rememberCoroutineScope()
     val api = remember { ApiClient.getApiService(context) }
 
-    // Ley N° 21.719: si el titular no ha aceptado la versión vigente de la política, se le solicita
-    // antes de usar la app (también al reabrir la app con una sesión guardada).
     var consentimientoPendiente by remember {
         mutableStateOf(tokenManager.isLoggedIn && tokenManager.userInfo?.requiereConsentimiento == true)
     }
@@ -139,10 +133,8 @@ fun AppNavigationHost(
 
     BackHandler(enabled = currentRoute != AppRoute.Login) {
         currentRoute = when (currentRoute) {
-            // Back Acceso
             is AppRoute.Register -> AppRoute.Login
 
-            // Back Admin
             is AppRoute.AdminExitConfirm -> AppRoute.AdminScanner
             is AppRoute.AdminSpacesControl -> AppRoute.AdminReservaDetail((currentRoute as AppRoute.AdminSpacesControl).reservaId)
             is AppRoute.AdminReservaDetail -> AppRoute.AdminDashboard
@@ -153,7 +145,6 @@ fun AppNavigationHost(
             is AppRoute.AdminTickets,
             is AppRoute.AdminProfile -> AppRoute.AdminDashboard
 
-            // Back Usuario
             is AppRoute.UserReservaDetail,
             is AppRoute.UserExtraServices,
             is AppRoute.UserSpaces,
@@ -167,8 +158,6 @@ fun AppNavigationHost(
         }
     }
 
-    // Si el servidor rechaza la sesión y no se puede renovar, se vuelve al inicio de sesión con un aviso
-    // (antes la app seguía en pantalla sin sesión y mostraba datos de ejemplo).
     val sesionExpirada by SessionState.sesionExpirada.collectAsState()
     LaunchedEffect(sesionExpirada) {
         if (sesionExpirada) {
@@ -219,7 +208,6 @@ fun AppNavigationHost(
             )
         }
 
-        // --- MÓDULO ADMINISTRACIÓN ---
         is AppRoute.AdminDashboard -> AdminDashboardScreen(
             onNavigateToScanner = { currentRoute = AppRoute.AdminScanner },
             onSelectReserva = { id -> currentRoute = AppRoute.AdminReservaDetail(id) },
@@ -277,7 +265,6 @@ fun AppNavigationHost(
             onTabSelected = handleAdminTabSelection
         )
 
-        // --- MÓDULO USUARIO / CLIENTE ---
         is AppRoute.UserReservations -> UserReservationsScreen(
             onOpenReservaDetail = { id -> currentRoute = AppRoute.UserReservaDetail(id) },
             onOpenExtraServices = { id -> currentRoute = AppRoute.UserExtraServices(id) },
@@ -300,7 +287,6 @@ fun AppNavigationHost(
         is AppRoute.UserReservaDetail -> UserReservaDetailScreen(
             reservaId = route.reservaId,
             onBackClick = { currentRoute = AppRoute.UserReservations },
-            // La consulta desde el detalle queda asociada a la reserva (asunto «RES-XXXX: …»).
             onOpenTickets = { currentRoute = AppRoute.UserObservations(route.reservaId) },
             onPagar = { currentRoute = AppRoute.UserPago(route.reservaId) },
             onTabSelected = handleUserTabSelection

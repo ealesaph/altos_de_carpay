@@ -3,11 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { acceptConsent, getPrivacyPolicy, hasSession, logout } from '../api.js';
 
-/**
- * Política de tratamiento de datos personales (Ley N° 21.719).
- * Es pública; si llega desde el inicio de sesión con `state.aceptar`, solicita el consentimiento
- * de la versión vigente antes de continuar.
- */
 export default function Privacidad() {
   const navigate = useNavigate();
   const location = useLocation();

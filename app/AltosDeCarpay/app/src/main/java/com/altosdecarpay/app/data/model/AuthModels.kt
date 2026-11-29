@@ -2,7 +2,6 @@ package com.altosdecarpay.app.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// ── Request ──
 
 data class LoginRequest(
     val correo: String,
@@ -29,7 +28,6 @@ data class CambioPasswordRequest(
     @SerializedName("password_nueva") val passwordNueva: String
 )
 
-// ── Response ──
 
 data class LoginResponse(
     val access: String,
@@ -47,11 +45,9 @@ data class UsuarioInfo(
     val nombre: String,
     val rol: String,
     @SerializedName("is_superuser") val isSuperuser: Boolean = false,
-    // Ley N° 21.719: true si el titular aún no acepta la versión vigente de la política de datos
     @SerializedName("requiere_consentimiento") val requiereConsentimiento: Boolean = false
 )
 
-// ── Ley N° 21.719: política de datos y consentimiento ──
 
 data class SeccionPolitica(
     val titulo: String,

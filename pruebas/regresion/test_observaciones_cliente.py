@@ -53,16 +53,14 @@ class ObservacionesClienteTests(TestCase):
                                 metodo_pago=Pago.Metodo.TRANSFERENCIA, estado_pago=Pago.Estado.APROBADO)
         return reserva
 
-    # Observaciones 4 y 5 (B1, B4): horas enteras y solo los bloques 13–18 y 19–00.
     def test_obs5_solo_se_reserva_dentro_de_los_bloques(self):
         self.assertEqual(self._post_reserva("13:00", 5).status_code, 201)
         self.assertEqual(self._post_reserva("19:00", 5, sector=self.quincho).status_code, 201)
-        self.assertEqual(self._post_reserva("22:00", 6).status_code, 400)  # 22:00–04:00 pasa la medianoche
-        self.assertEqual(self._post_reserva("16:00", 3).status_code, 400)  # 16:00–19:00 cruza los bloques
-        self.assertEqual(self._post_reserva("10:00", 2).status_code, 400)  # antes de abrir
-        self.assertEqual(self._post_reserva("13:30", 2).status_code, 400)  # solo horas en punto
+        self.assertEqual(self._post_reserva("22:00", 6).status_code, 400)
+        self.assertEqual(self._post_reserva("16:00", 3).status_code, 400)
+        self.assertEqual(self._post_reserva("10:00", 2).status_code, 400)
+        self.assertEqual(self._post_reserva("13:30", 2).status_code, 400)
 
-    # Observación 6 (M5): «Editar selección» cambia la misma reserva y no se bloquea a sí misma.
     def test_obs6_editar_seleccion_modifica_la_misma_reserva(self):
         reserva_id = self._post_reserva("13:00", 5).data["id_reserva"]
         r = self.api.post(f"/api/v1/reservas/{reserva_id}/modificar/", {
@@ -75,14 +73,12 @@ class ObservacionesClienteTests(TestCase):
         self.assertEqual((reserva.hora_inicio, reserva.horas_reservadas, reserva.monto_total),
                          (time(14, 0), 3, Decimal("60000.00")))
 
-    # Observación 8 (B3): el plazo del saldo es 24 horas antes del inicio.
     def test_obs8_plazo_del_saldo_24_horas_antes(self):
         r = self._post_reserva("19:00", 3)
         inicio = timezone.make_aware(datetime.combine(self.fecha, time(19, 0)))
         vence = datetime.fromisoformat(r.data["plazo_saldo_vence"])
         self.assertEqual(vence, inicio - timedelta(hours=24))
 
-    # Observaciones 9 (M8) y 2 (M9): consulta sin cuenta y respuesta por correo y en «Mis consultas».
     def test_obs2_consulta_sin_cuenta_y_respuesta_por_correo(self):
         anonimo = APIClient()
         sin_datos = anonimo.post("/api/v1/consultas/", {"asunto": "Fecha", "mensaje": "¿Está libre?"}, format="json")
@@ -113,7 +109,6 @@ class ObservacionesClienteTests(TestCase):
         self.assertEqual(lista[0]["respuesta"], "No, se cobra aparte.")
         self.assertEqual(mail.outbox[0].to, ["cliente@example.com"])
 
-    # Observaciones 11 y 12 (M1): métricas solo de reservas vigentes, próximas en orden ascendente.
     def test_obs11_saldo_por_cobrar_excluye_canceladas_y_suma_cobrado_del_mes(self):
         manana = timezone.now() + timedelta(days=2)
         self._reserva(inicio=manana, pagado=Decimal("30000"))
@@ -131,7 +126,6 @@ class ObservacionesClienteTests(TestCase):
         ids = [r["id_reserva"] for r in self.api.get("/api/v1/reservas/?vista=proximas").data["results"]]
         self.assertEqual(ids, [cercana.pk, lejana.pk])
 
-    # Observación 13 (M2): cierre automático y estado «No se presentó».
     def test_obs13_reservas_vencidas_se_cierran_solas(self):
         hace_un_rato = timezone.now() - timedelta(hours=8)
         sin_llegar = self._reserva(inicio=hace_un_rato, horas=2)
@@ -142,24 +136,22 @@ class ObservacionesClienteTests(TestCase):
         self.assertEqual(sin_llegar.estado, Reserva.Estado.NO_SE_PRESENTO)
         self.assertEqual(en_curso.estado, Reserva.Estado.FINALIZADO)
 
-    # Observación 15 (A5, M6): devolución según quién cancela y con cuánta anticipación.
     def test_obs15_devolucion_segun_condiciones_de_arriendo(self):
         self.api.force_authenticate(user=self.admin)
         lejana = self._reserva(inicio=timezone.now() + timedelta(days=20), pagado=Decimal("100000"))
         Reserva.objects.filter(pk=lejana.pk).update(monto_total=Decimal("100000.00"))
         r = self.api.post(f"/api/v1/reservas/{lejana.pk}/cancelar/", {"origen": "Cliente"}, format="json")
-        self.assertEqual(Decimal(r.data["monto_devolucion"]), Decimal("70000.00"))  # todo menos el anticipo (30%)
+        self.assertEqual(Decimal(r.data["monto_devolucion"]), Decimal("70000.00"))
 
         cercana = self._reserva(inicio=timezone.now() + timedelta(days=3), pagado=Decimal("100000"))
         simulacion = self.api.get(f"/api/v1/reservas/{cercana.pk}/simular-cancelacion/?origen=Cliente").data
         self.assertEqual(Decimal(simulacion["monto_devolucion"]), Decimal("0"))
-        self.assertEqual(Reserva.objects.get(pk=cercana.pk).estado, Reserva.Estado.CONFIRMADO)  # solo simula
+        self.assertEqual(Reserva.objects.get(pk=cercana.pk).estado, Reserva.Estado.CONFIRMADO)
 
         r = self.api.post(f"/api/v1/reservas/{cercana.pk}/cancelar/", {"origen": "Recinto"}, format="json")
         self.assertEqual(Decimal(r.data["monto_devolucion"]), Decimal("100000.00"))
         self.assertEqual(r.data["cancelada_por"], "Recinto")
 
-    # Observación 16 (A3): la entrada solo se registra el día del evento, desde 1 hora antes.
     def test_obs16_check_in_solo_el_dia_del_evento(self):
         self.api.force_authenticate(user=self.admin)
         futura = self._reserva(inicio=timezone.now() + timedelta(days=12))

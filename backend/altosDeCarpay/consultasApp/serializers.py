@@ -45,7 +45,6 @@ class ConsultaSerializer(serializers.ModelSerializer):
                     "solo para responder esta consulta."
                 )})
         else:
-            # Con cuenta, la respuesta llega al correo registrado: no se guardan datos de contacto duplicados.
             datos["nombre_contacto"] = datos["correo_contacto"] = datos["telefono_contacto"] = ""
         return datos
 

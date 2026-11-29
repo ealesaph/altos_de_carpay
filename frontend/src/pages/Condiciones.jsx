@@ -4,10 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import Footer from '../components/Footer.jsx';
 import { DIAS_DEVOLUCION_PARCIAL, PLAZO_SALDO_HORAS, textoBloques } from '../reglas.js';
 
-/**
- * Condiciones de reserva (observación 1 del cliente).
- * Recoge las reglas definidas en la reunión de revisión; se completará con el texto del contrato de arriendo.
- */
 export default function Condiciones() {
   const secciones = [
     {

@@ -34,7 +34,6 @@ class ReservasViewModel(application: Application) : AndroidViewModel(application
     private fun <T> error(response: Response<T>, porDefecto: String): String =
         Formato.mensajeError(response.errorBody()?.string(), porDefecto)
 
-    /** vista = "proximas" devuelve solo las vigentes desde hoy, en orden ascendente (igual que la web). */
     fun loadReservas(estado: String? = null, vista: String? = null) {
         viewModelScope.launch {
             _reservas.value = NetworkResult.Loading
@@ -69,7 +68,6 @@ class ReservasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /** Busca la reserva por número, código RES-0000 o token QR, sin registrar ningún movimiento. */
     fun buscarReservaPorCodigo(
         codigoRaw: String,
         onFound: (ReservaResponse) -> Unit,
@@ -103,7 +101,6 @@ class ReservasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /** Crea una reserva con uno o varios espacios (misma fecha y hora de inicio). */
     fun crearReserva(
         request: ReservaCrearRequest,
         onSuccess: (ReservaResponse) -> Unit,
@@ -125,10 +122,6 @@ class ReservasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /**
-     * Pago por Webpay (simulador del backend, el mismo que usa la web). Devuelve el pago con su estado:
-     * «Aprobado» o «Rechazado». Un rechazo no es un error de conexión: la pantalla lo muestra y permite reintentar.
-     */
     fun pagarWebpay(
         id: Int,
         tipoPago: String,
@@ -217,7 +210,6 @@ class ReservasViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /** Pago manual del administrador (transferencia o efectivo), igual que en el panel web. */
     fun registrarPago(
         id: Int,
         tipoPago: String,

@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Dirección del servidor escrita a mano en «Servidor» (uso en emulador y celular a la vez). */
 class ServidorUrlTest {
 
     @Test

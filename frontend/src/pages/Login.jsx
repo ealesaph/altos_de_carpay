@@ -26,7 +26,6 @@ export default function Login() {
       const usuario = await login(credenciales.correo, credenciales.password);
       const destino = location.state?.next || (usuario.rol === 'Admin' ? '/panel' : '/reservar/espacio');
       if (usuario.requiere_consentimiento) {
-        // Ley N° 21.719: el titular debe aceptar la versión vigente de la política antes de continuar
         navigate('/privacidad', { state: { aceptar: true, next: destino } });
       } else {
         navigate(destino);
@@ -41,7 +40,6 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-sand-50 flex flex-col justify-between p-6 md:p-10 font-sans text-gray-800 antialiased selection:bg-forest-100 selection:text-forest-900">
       
-      {/* Barra superior */}
       <header className="max-w-6xl w-full mx-auto flex justify-between items-center">
         <Link to="/" className="flex items-center gap-2 text-forest-900 group">
           <span className="w-7 h-7 rounded-full bg-forest-100 flex items-center justify-center text-forest-800 text-sm">
@@ -59,10 +57,8 @@ export default function Login() {
         </Link>
       </header>
 
-      {/* Contenedor central (Grid con tarjeta y formulario) */}
       <main className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-8">
         
-        {/* Lado izquierdo: Tarjeta con fotografía referencial (Fix de dimensiones rígidas para Gecko) */}
         <div className="hidden md:block md:col-span-5 min-h-0 w-full">
           <div className="relative rounded-3xl overflow-hidden h-[540px] w-full shadow-lg bg-sand-100 border border-sand-200">
             <img 
@@ -81,7 +77,6 @@ export default function Login() {
           </div>
         </div>
 
-        {/* Lado derecho: Formulario de inicio de sesión */}
         <div className="md:col-span-7 bg-white p-8 md:p-12 rounded-3xl border border-sand-200/90 shadow-sm max-w-lg mx-auto w-full">
           <span className="text-[11px] uppercase tracking-widest text-forest-700 font-semibold block mb-2">
             TU ESPACIO EN CARPAY
@@ -169,7 +164,6 @@ export default function Login() {
 
       </main>
 
-      {/* Footer minimalista */}
       <footer className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row justify-between items-center text-[11px] text-gray-400 border-t border-sand-200/60 pt-4 gap-2">
         <span>Altos de carpay · La Reina, Santiago</span>
         <div className="flex gap-4">

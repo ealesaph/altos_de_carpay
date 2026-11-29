@@ -20,7 +20,7 @@ ETAPAS = [int(x) for x in os.environ.get('ESTRES_ETAPAS', '10,25,50,100,200').sp
 SOLICITUDES_POR_USUARIO = int(os.environ.get('ESTRES_POR_USUARIO', '10'))
 
 admin = Usuario.objects.filter(rol='Admin', estado='Activo').order_by('id_usuario').first()
-TOKEN = str(RefreshToken.for_user(admin).access_token)   # token generado en el servidor, sin contraseñas
+TOKEN = str(RefreshToken.for_user(admin).access_token)
 id_res = Reserva.objects.order_by('-id_reserva').values_list('id_reserva', flat=True).first()
 ENDPOINTS = [
     ('/sectores/', False), ('/servicios/', False),
@@ -74,7 +74,6 @@ tot = sum(r['solicitudes'] for r in resultados); terr = sum(r['errores'] for r i
 print('-' * 92)
 print(f' Total: {tot} solicitudes, {terr} errores. Resultados guardados en pruebas/resultados/estres.json')
 
-# Criterio de aceptación (RNF-03): sin errores y percentil 95 bajo 2 segundos en todas las etapas.
 UMBRAL_MS = int(os.environ.get('ESTRES_UMBRAL_MS', '2000'))
 aprobado = terr == 0 and all(r['p95'] < UMBRAL_MS for r in resultados)
 print(f" Criterio: 0 % de errores y p95 < {UMBRAL_MS} ms en cada etapa -> {'APROBADO' if aprobado else 'REVISAR'}")

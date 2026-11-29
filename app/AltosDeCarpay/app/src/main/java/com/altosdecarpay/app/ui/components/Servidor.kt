@@ -13,11 +13,6 @@ import androidx.compose.ui.unit.sp
 import com.altosdecarpay.app.data.remote.ApiClient
 import com.altosdecarpay.app.ui.theme.*
 
-/**
- * Enlace «Servidor: …» de la pantalla de inicio de sesión. Permite usar la app en el emulador y en un
- * celular a la vez: el emulador usa 10.0.2.2, el celular por USB usa 127.0.0.1 (con `adb reverse`) y,
- * por Wi-Fi, se escribe la IP local del PC.
- */
 @Composable
 fun EnlaceServidor(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -29,8 +24,6 @@ fun EnlaceServidor(modifier: Modifier = Modifier) {
     }
     if (abierto) ServidorDialog(onCerrar = { abierto = false }, onGuardado = {
         abierto = false
-        // Se recrea la pantalla para usar la nueva dirección y, si es una IP de la red local en Android 17,
-        // pedir el permiso de red local.
         (context as? Activity)?.recreate()
     })
 }

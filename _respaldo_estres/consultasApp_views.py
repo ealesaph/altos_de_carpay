@@ -17,7 +17,7 @@ class ConsultaViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
 
     def get_permissions(self):
         if self.action == "create":
-            return [AllowAny()]  # La consulta de la portada no exige cuenta
+            return [AllowAny()]
         if self.action == "responder":
             return [EsAdministrador()]
         return [IsAuthenticated()]

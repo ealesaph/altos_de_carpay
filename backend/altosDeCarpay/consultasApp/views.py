@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from altosDeCarpayApp.limites import LimitePorAlcance as ScopedRateThrottle  # conteo exacto con concurrencia
+from altosDeCarpayApp.limites import LimitePorAlcance as ScopedRateThrottle
 from altosDeCarpayApp.excepciones import ConflictoDeNegocio
 from altosDeCarpayApp.permissions import EsAdministrador
 from .emails import notificar_respuesta
@@ -17,7 +17,7 @@ class ConsultaViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.C
 
     def get_permissions(self):
         if self.action == "create":
-            return [AllowAny()]  # La consulta de la portada no exige cuenta
+            return [AllowAny()]
         if self.action == "responder":
             return [EsAdministrador()]
         return [IsAuthenticated()]

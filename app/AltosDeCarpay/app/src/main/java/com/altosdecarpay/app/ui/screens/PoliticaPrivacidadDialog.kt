@@ -14,13 +14,6 @@ import com.altosdecarpay.app.data.model.PoliticaPrivacidadResponse
 import com.altosdecarpay.app.data.remote.ApiClient
 import com.altosdecarpay.app.ui.theme.*
 
-/**
- * Muestra la política de tratamiento de datos personales vigente (Ley N° 21.719), obtenida del
- * servidor para que el titular lea siempre la misma versión que acepta.
- *
- * - Solo lectura: [onAceptar] = null (se muestra un único botón "Cerrar").
- * - Consentimiento: [onAceptar] recibe la versión leída; [onRechazar] permite no aceptar.
- */
 @Composable
 fun PoliticaPrivacidadDialog(
     onCerrar: () -> Unit,

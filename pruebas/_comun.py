@@ -25,7 +25,7 @@ VERDE, ROJO, AMARILLO, CIAN, NEGRITA, FIN = (
 )
 SIN_VERIFICAR_TLS = ssl.create_default_context()
 SIN_VERIFICAR_TLS.check_hostname = False
-SIN_VERIFICAR_TLS.verify_mode = ssl.CERT_NONE  # certificado autofirmado del entorno local
+SIN_VERIFICAR_TLS.verify_mode = ssl.CERT_NONE
 
 
 class Respuesta:
@@ -55,7 +55,7 @@ def http(metodo, ruta, token=None, datos=None, base=None, cabeceras=None, timeou
             codigo, crudo, cab = r.status, r.read(), r.headers
     except urllib.error.HTTPError as e:
         codigo, crudo, cab = e.code, e.read(), e.headers
-    except Exception as e:  # sin conexión, tiempo agotado, etc.
+    except Exception as e:
         return Respuesta(0, str(e), {}, (time.perf_counter() - t0) * 1000)
     ms = (time.perf_counter() - t0) * 1000
     try:

@@ -49,7 +49,6 @@ def main():
     inf = Informe("PRUEBA DE SISTEMA · flujo completo cliente + administrador")
     marca = time.strftime("%Y%m%d%H%M%S")
 
-    # ---------------- 1. La web pública ----------------
     print("\n  1) Web pública (Nginx + React)")
     r = http("GET", WEB + "/", cabeceras={"Accept": "text/html"})
     html = r.cuerpo if isinstance(r.cuerpo, str) else ""
@@ -77,7 +76,6 @@ def main():
     if not sectores:
         inf.terminar()
 
-    # ---------------- 2. Cliente ----------------
     print("\n  2) Cliente: registro, sesión, reserva y pago")
     correo = os.environ.get("PRUEBAS_CORREO") or f"cliente.sistema.{marca}@example.com"
     if "+" not in correo and os.environ.get("PRUEBAS_CORREO"):
@@ -151,7 +149,6 @@ def main():
     id_consulta = r.cuerpo.get("id_consulta") if isinstance(r.cuerpo, dict) else None
     inf.caso("SIS-14", "El cliente envía una consulta desde la web", r.codigo == 201, f"HTTP {r.codigo}")
 
-    # ---------------- 3. Administrador ----------------
     print("\n  3) Administrador: panel, consultas, control de acceso y bitácora")
     ta, nota = iniciar_sesion(ADMIN)
     inf.caso("SIS-15", "Inicio de sesión del administrador", bool(ta), nota)
@@ -202,7 +199,6 @@ def main():
     inf.caso("SIS-23", "Exportación de reservas a Excel", r.codigo == 200 and "spreadsheet" in tipo,
              f"HTTP {r.codigo} · {tipo} · {len(r.crudo)} bytes")
 
-    # ---------------- 4. Cierre de sesión ----------------
     r = http("POST", "/auth/login/", datos={"correo": cred[0], "password": cred[1]})
     if r.codigo == 200:
         refresh = r.cuerpo["refresh"]

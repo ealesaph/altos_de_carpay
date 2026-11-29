@@ -61,8 +61,8 @@ class MejorasHU05HU08Tests(TestCase):
         self.assertIn("spreadsheetml", r["Content-Type"])
         hoja = load_workbook(io.BytesIO(r.content)).active
         self.assertEqual(hoja["A1"].value, "N° reserva")
-        self.assertIsInstance(hoja["D2"].value, (date, datetime))  # fecha como fecha
-        self.assertIsInstance(hoja["H2"].value, (int, float, Decimal))  # monto como número
+        self.assertIsInstance(hoja["D2"].value, (date, datetime))
+        self.assertIsInstance(hoja["H2"].value, (int, float, Decimal))
         self.assertEqual(hoja.freeze_panes, "A2")
 
     def test_hu08_reporte_de_usuarios_en_excel(self):

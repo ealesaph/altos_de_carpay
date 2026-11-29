@@ -69,7 +69,7 @@ def _xlsx(titulo, columnas, filas):
         for i, (valor, celda) in enumerate(zip(fila, hoja[hoja.max_row])):
             if isinstance(valor, str) and valor[:1] in PELIGROSOS:
                 celda.value = valor
-                celda.data_type = "s"  # texto literal: nunca fórmula
+                celda.data_type = "s"
             formato = _formato_numero(valor, columnas[i])
             if formato:
                 celda.number_format = formato

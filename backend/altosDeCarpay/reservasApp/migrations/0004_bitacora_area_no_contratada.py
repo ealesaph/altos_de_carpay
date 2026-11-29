@@ -1,4 +1,3 @@
-# HU-05: la incidencia registra el área afectada y marca si no estaba contratada.
 import django.db.models.deletion
 from django.db import migrations, models
 

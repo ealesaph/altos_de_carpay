@@ -1,9 +1,5 @@
--- Creación de la BD :)
-
 CREATE DATABASE altos_de_carpay_DB;
 
--- Creación de tablas maestras
--- Extrañaba SQL Ojalá no deje la tendalada :)
 
 CREATE TABLE Usuario (
     id_usuario SERIAL PRIMARY KEY,
@@ -46,8 +42,6 @@ CREATE TABLE Reserva (
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- No deje la crema en el proceso Yay!
--- Creación de la estructura del sistema :)
 
 CREATE TABLE Reserva_Sector (
     id_reserva INT REFERENCES Reserva(id_reserva) ON DELETE CASCADE,

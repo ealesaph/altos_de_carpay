@@ -1,9 +1,5 @@
 package com.altosdecarpay.app.ui.screens.admin
 
-/**
- * Filtros de la agenda del administrador. Se compara siempre con el estado que entrega el servidor
- * (antes se comparaba con la etiqueta traducida y «Confirmadas» nunca coincidía).
- */
 object ReservaFilterHelper {
 
     val filtros = listOf("Próximas", "Hoy", "En curso", "Confirmadas", "Pendientes", "No se presentó", "Canceladas", "Todas")
@@ -35,7 +31,6 @@ object ReservaFilterHelper {
                     reserva.id.contains(searchQuery, ignoreCase = true)
             matchesFilter && matchesQuery
         }
-        // Las próximas y las de hoy se leen en orden cronológico; el historial, de la más reciente a la más antigua.
         return if (filter == "Próximas" || filter == "Hoy") {
             filtradas.sortedWith(compareBy({ it.fecha }, { it.hora }))
         } else {

@@ -82,8 +82,6 @@ fun AdminScannerScreen(
         }
     }
 
-    // Primero se busca y se muestra la reserva; el movimiento se registra solo cuando el encargado lo confirma
-    // (antes «Buscar» registraba la entrada de inmediato, sin mostrar a quién correspondía).
     var reservaEncontrada by remember { mutableStateOf<com.altosdecarpay.app.data.model.ReservaResponse?>(null) }
 
     val procesarCodigo: (String) -> Unit = { codigo ->
@@ -174,7 +172,6 @@ fun AdminScannerScreen(
                 onBackClick = onBackClick
             )
 
-            // Selector Ingreso / Salida
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -215,7 +212,6 @@ fun AdminScannerScreen(
                 }
             }
 
-            // Visor de Cámara Real con CameraX + ML Kit
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -233,7 +229,6 @@ fun AdminScannerScreen(
                         }
                     )
 
-                    // Overlay superior
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -268,7 +263,6 @@ fun AdminScannerScreen(
                         }
                     }
 
-                    // Marco guía central
                     Box(
                         modifier = Modifier
                             .size(180.dp)
@@ -337,7 +331,6 @@ fun AdminScannerScreen(
                 }
             }
 
-            // Aviso informativo
             Row(verticalAlignment = Alignment.Top) {
                 Icon(
                     imageVector = Icons.Outlined.VerifiedUser,
@@ -356,7 +349,6 @@ fun AdminScannerScreen(
 
             HorizontalDivider(color = CarpayInputBorder)
 
-            // Búsqueda manual
             Text(
                 text = "¿No puedes leer el QR?",
                 fontSize = 16.sp,

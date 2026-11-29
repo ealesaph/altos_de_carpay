@@ -1,4 +1,3 @@
-# Cifrado en reposo del RUT y del teléfono (Ley N° 21.719 · Tríada CID).
 import django.core.validators
 from django.db import migrations, models
 

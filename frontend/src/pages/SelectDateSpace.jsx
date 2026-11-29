@@ -18,14 +18,12 @@ function fechaMinima() {
 export default function SelectDateSpace() {
   const navigate = useNavigate();
   const location = useLocation();
-  // «Editar selección» llega con la reserva pendiente: se precarga y al guardar se modifica esa misma reserva.
   const reservaEditada = location.state?.editar || null;
   const [sectores, setSectores] = useState([]);
   const [servicios, setServicios] = useState([]);
   const [serviciosSeleccionados, setServiciosSeleccionados] = useState(() =>
     Object.fromEntries((reservaEditada?.servicios || []).map((s) => [s.id_servicio, s.cantidad])),
   );
-  // Se pueden reservar varios espacios a la vez: misma fecha, hora de inicio y cantidad de horas.
   const [sectoresSeleccionados, setSectoresSeleccionados] = useState(
     () => (reservaEditada?.sectores || []).map((s) => String(s.id_sector)),
   );
@@ -43,7 +41,6 @@ export default function SelectDateSpace() {
         const disponibles = catalogo.filter((sector) => sector.estado === 'Disponible');
         setSectores(disponibles);
         setServicios((listaServicios || []).filter((s) => s.estado === 'Activo'));
-        // Si un espacio de la reserva editada ya no está disponible, se quita de la selección.
         const ids = new Set(disponibles.map((s) => String(s.id_sector)));
         setSectoresSeleccionados((actual) => actual.filter((id) => ids.has(id)));
       })

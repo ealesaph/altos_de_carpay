@@ -184,7 +184,6 @@ class LoginSerializer(TokenObtainPairSerializer):
 
     @staticmethod
     def _clave_intentos(correo):
-        # Bloqueo por cuenta (no por IP): no se evita cambiando la cabecera X-Forwarded-For.
         huella = hashlib.sha256(str(correo or "").strip().lower().encode()).hexdigest()
         return f"login-fallido:{huella}"
 
