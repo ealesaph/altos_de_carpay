@@ -34,7 +34,7 @@ pruebas/
 │   ├── test_seguridad_api.py         JWT, roles, IDOR, SQLi, XSS, datos sensibles (17 pruebas)
 │   ├── seguridad_en_vivo.py          HTTPS, cabeceras, archivos expuestos, fuerza bruta, avalancha
 │   ├── limite_avalancha.py / limite_secuencial.py  (diagnóstico del límite de solicitudes)
-├── aceptacion/               ← pendiente (se hará más adelante con el cliente)
+├── aceptacion/               ← Playwright: criterios HU-01..HU-09 y RNF (ver aceptacion/README.md)
 ├── evidencias_etapa3/        ← scripts usados para las capturas del informe de la Etapa 3
 └── resultados/               ← registros de cada ejecución (no se suben a Git)
 ```
@@ -163,7 +163,10 @@ docker exec carpay_backend python pruebas/seguridad/seguridad_en_vivo.py
 > (HTTP 429). Es el comportamiento esperado; espere 1 minuto antes de ejecutar otra prueba en vivo.
 
 ### 4.7 Pruebas de aceptación
-Pendientes; ver `aceptacion/README.md`.
+```powershell
+powershell -ExecutionPolicy Bypass -File pruebas\aceptacion\ejecutar_aceptacion.ps1
+```
+Recorre la web con un navegador real y prueba las funciones del anfitrión por la API (20 criterios). Deja los resultados y las capturas en la carpeta del escritorio «prueba de aceptación». Detalle en `aceptacion/README.md`.
 
 ## 5. Cómo leer los resultados
 

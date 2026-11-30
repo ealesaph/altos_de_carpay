@@ -27,7 +27,7 @@ elif res.estado == 'Pendiente':
     ESPERA_ADMIN, ESPERA_CLIENTE = (200,), (200,)
 else:
     ESPERA_ADMIN, ESPERA_CLIENTE = (409,), (409,)
-print(f"Reserva usada: RES-{rid:04d} · estado «{res.estado}» · cliente {cliente.email}")
+print(f"Reserva usada: RES-{rid:04d} · estado «{res.estado}» · cliente {cliente.correo}")
 if res.estado != 'Confirmado':
     print("  Nota: no hay reservas confirmadas de clientes; la simulación de cancelación se verifica "
           "según el estado de esta reserva.")
