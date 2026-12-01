@@ -8,9 +8,6 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 $Raiz = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $Raiz
 $Fecha = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
-$Salida = Join-Path $Raiz "pruebas\resultados\aceptacion_$Fecha"
-New-Item -ItemType Directory -Force -Path $Salida | Out-Null
-$Registro = Join-Path $Salida "salida_consola.txt"
 
 $enEjecucion = docker ps --format "{{.Names}}" 2>$null
 foreach ($c in "carpay_postgres", "carpay_backend", "carpay_frontend") {
@@ -19,6 +16,10 @@ foreach ($c in "carpay_postgres", "carpay_backend", "carpay_frontend") {
         exit 1
     }
 }
+
+$Salida = Join-Path $PSScriptRoot "resultados\$Fecha"
+New-Item -ItemType Directory -Force -Path $Salida | Out-Null
+$Registro = Join-Path $Salida "salida_consola.txt"
 
 Write-Host "Construyendo la imagen de pruebas de aceptación (Playwright + Chromium)..." -ForegroundColor Cyan
 docker build -q -t carpay-aceptacion (Join-Path $Raiz "pruebas\aceptacion") 2>&1 | ForEach-Object { "$_" }

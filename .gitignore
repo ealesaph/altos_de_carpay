@@ -18,6 +18,8 @@ local.properties
 
 pruebas/resultados/*
 !pruebas/resultados/.gitkeep
+pruebas/aceptacion/resultados/*
+!pruebas/aceptacion/resultados/.gitkeep
 __pycache__/
 
 deploy/apk/

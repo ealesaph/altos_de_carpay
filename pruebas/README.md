@@ -35,6 +35,7 @@ pruebas/
 │   ├── seguridad_en_vivo.py          HTTPS, cabeceras, archivos expuestos, fuerza bruta, avalancha
 │   ├── limite_avalancha.py / limite_secuencial.py  (diagnóstico del límite de solicitudes)
 ├── aceptacion/               ← Playwright: criterios HU-01..HU-09 y RNF (ver aceptacion/README.md)
+│   └── resultados/           ← resultados y capturas de cada ejecución (no se suben a Git)
 ├── evidencias_etapa3/        ← scripts usados para las capturas del informe de la Etapa 3
 └── resultados/               ← registros de cada ejecución (no se suben a Git)
 ```
@@ -166,7 +167,7 @@ docker exec carpay_backend python pruebas/seguridad/seguridad_en_vivo.py
 ```powershell
 powershell -ExecutionPolicy Bypass -File pruebas\aceptacion\ejecutar_aceptacion.ps1
 ```
-Recorre la web con un navegador real y prueba las funciones del anfitrión por la API (20 criterios). Deja los resultados y las capturas en la carpeta del escritorio «prueba de aceptación». Detalle en `aceptacion/README.md`.
+Recorre la web con un navegador real y prueba las funciones del anfitrión por la API (20 criterios). Guarda los resultados y las capturas en `pruebas/aceptacion/resultados/<fecha>/` y deja una copia en la carpeta del escritorio «prueba de aceptación». Detalle en `aceptacion/README.md`.
 
 ## 5. Cómo leer los resultados
 

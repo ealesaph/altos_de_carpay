@@ -24,7 +24,7 @@ from pruebas._comun import ADMIN, WEB, http, iniciar_sesion, lista
 from reservasApp.models import Reserva, Sector
 from reservasApp.services import sector_ocupado
 
-SALIDA = Path(os.environ.get("SALIDA", "/salida"))
+SALIDA = Path(os.environ.get("SALIDA") or Path(__file__).resolve().parent / "resultados" / time.strftime("%Y-%m-%d_%H-%M-%S"))
 CAPTURAS = SALIDA / "capturas"
 CAPTURAS.mkdir(parents=True, exist_ok=True)
 RESULTADOS = []

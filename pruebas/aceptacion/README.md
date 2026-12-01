@@ -14,8 +14,9 @@ powershell -ExecutionPolicy Bypass -File pruebas\aceptacion\ejecutar_aceptacion.
 ```
 
 El script construye la imagen `carpay-aceptacion`, ejecuta la prueba en la red `carpay_network`
-y copia los resultados a la carpeta del escritorio **«prueba de aceptación»**
-(se puede cambiar con `-Destino "C:\otra\carpeta"`). Devuelve código 0 si todo se aprueba.
+y guarda los resultados en `pruebas/aceptacion/resultados/<fecha>/`. Además deja una copia en la
+carpeta del escritorio **«prueba de aceptación»** (se puede cambiar con `-Destino "C:\otra\carpeta"`).
+Devuelve código 0 si todo se aprueba.
 
 | Archivo | Para qué sirve |
 |---|---|
@@ -25,9 +26,13 @@ y copia los resultados a la carpeta del escritorio **«prueba de aceptación»**
 
 ## Resultados
 
-- `pruebas/resultados/aceptacion_<fecha>/`: `salida_consola.txt`, `resultados_aceptacion.json`,
-  el Excel descargado y la carpeta `capturas/`.
-- En el escritorio: `resultados/`, `evidencia/` y la documentación.
+Cada ejecución crea una carpeta `pruebas/aceptacion/resultados/<fecha>/` (no se sube a Git) con:
+
+- `salida_consola.txt`: lo que la prueba mostró en la consola.
+- `resultados_aceptacion.json`: los 20 criterios con su resultado y detalle.
+- `reservas_altos_de_carpay.xlsx`: el Excel descargado desde el panel (HU-08).
+- `capturas/`: las capturas de evidencia.
+- Copia en el escritorio: `resultados/` y `evidencia/` con los archivos de la última ejecución.
 
 Notas: la prueba adelanta la hora de la reserva en la base de datos para probar check-in y
 sobretiempo sin esperar; deja un cliente, un personal administrativo y una reserva de prueba.
