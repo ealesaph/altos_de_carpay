@@ -11,7 +11,7 @@ El sistema opera sobre tres contenedores orquestados en `docker-compose.yml` baj
 
 | Servicio | Contenedor | Tecnología | Puerto / Conexión |
 | :--- | :--- | :--- | :--- |
-| Base de Datos | `carpay_postgres` | PostgreSQL 16 Alpine | `5433` (interno `db:5432`) |
+| Base de Datos | `carpay_postgres` | PostgreSQL 16 Alpine | `5432` (interno `db:5432`) |
 | Backend API | `carpay_backend` | Django 5.2 + DRF + SimpleJWT | `8000` (`http://localhost:8000/api/v1/`) |
 | Frontend Web | `carpay_frontend` | React + Vite + Nginx | `80` (`http://localhost/`, proxy `/api/` y `/admin/` hacia `backend:8000`; el panel de la web está en `/panel`) |
 | App Móvil | Android Kotlin | Jetpack Compose + Retrofit | Configurable en `ApiClient.kt` (`10.0.2.2:8000` emulador / IP local dispositivo físico) |

@@ -23,6 +23,3 @@ pruebas/aceptacion/resultados/*
 __pycache__/
 
 deploy/apk/
-
-# Configuración local de VS Code (contiene credenciales); copiar desde .vscode/settings.example.json
-.vscode/settings.json
