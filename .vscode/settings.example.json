@@ -4,12 +4,12 @@
             "ssh": "Disabled",
             "previewLimit": 50,
             "server": "localhost",
-            "port": 5433,
+            "port": 5432,
             "driver": "PostgreSQL",
             "name": "Altos de Carpay - Local",
             "database": "altos_de_carpay_db",
             "username": "postgres",
-            "password": "Hewi*Corp#7617"
+            "password": "cambie-esta-contraseña"
         }
     ]
 }
