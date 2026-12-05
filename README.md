@@ -17,7 +17,7 @@ Aplicación web React/Vite conectada a una API Django REST y PostgreSQL, orquest
 4. El contenedor `carpay_backend` espera automáticamente a que PostgreSQL esté saludable (`healthy`) y aplica `migrate`.
    * Con `DJANGO_DEBUG=true` (desarrollo) además ejecuta `makemigrations`, carga los datos semilla (`seed_data.py`) y usa el servidor de desarrollo de Django.
    * Con `DJANGO_DEBUG=false` (producción) ejecuta `collectstatic` y levanta **Gunicorn**; los datos semilla solo se cargan si `CARGAR_DATOS_SEMILLA=true`, y se exigen `DJANGO_SECRET_KEY` y `FIELD_ENCRYPTION_KEY`.
-   * PostgreSQL solo publica el puerto 5432 en `127.0.0.1` (no queda expuesto a la red).
+   * PostgreSQL solo publica el puerto 5433 en `127.0.0.1` (no queda expuesto a la red). Dentro de Docker sigue siendo `db:5432`; se usa 5433 en el equipo para no chocar con un PostgreSQL instalado localmente.
    * En ambos modos el contenedor ejecuta `python manage.py tareas_programadas` cada 15 minutos (`INTERVALO_TAREAS_SEGUNDOS`, por defecto `900`): libera las reservas sin anticipo pagado a tiempo y cierra las reservas vencidas (estado «No se presentó» o «Finalizado»). No hace falta configurar un cron aparte.
    * Nginx reemplaza `X-Forwarded-For` con la IP real del visitante y `docker-compose.yml` fija `NUM_PROXIES=1`, para que el límite de intentos de inicio de sesión no se pueda saltar falseando la IP.
 
